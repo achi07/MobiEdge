@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2019-2020 Intel Corporation
+
+---
+_configs_dest: "{{ openness_dir }}/configs"
+_certs_dest: "{{ openness_dir }}/certs"
+_kafka_certs_dest: "{{ _certs_dest }}/eaa-kafka"

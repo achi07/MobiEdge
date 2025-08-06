@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2020 Intel Corporation
+
+{{- if eq $.Values.istioEnabled true }}
+{{- range $platform := $.Values.platforms }}
+{{- range $framework := $.Values.frameworks }}
+{{- if eq $platform "xeon" }}
+{{- if eq $.Values.multiInstances true }}
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: analytics-{{ $framework }}
+spec:
+  hosts:
+    - analytics-{{ $framework }}
+  tcp:
+  - route:
+    {{- range $instance := $.Values.instances }}
+    - destination:
+        host: analytics-{{ $framework }}
+        subset: {{ $instance.name }}
+      weight: {{ $instance.weight }}
+    {{- end }}
+---
+{{- end }}
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: destination-rule-analytics-{{ $framework }}
+  namespace: default
+spec:
+  host: analytics-{{ $framework }}
+  {{- if eq $.Values.multiInstances true }}
+  subsets:
+  {{- range $instance := $.Values.instances }}
+  - name: {{ $instance.name }}
+    labels:
+      version: {{ $instance.name }}
+  {{- end }}
+  {{- end }}
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL
+---
+{{- range $instance := $.Values.instances }}
+# allow authenticated apps to consume Xeon video analytics serivces in the service mesh
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  {{- if eq $.Values.multiInstances true }}
+  name: allow-analytics-{{ $framework }}-{{ $instance.name }}
+  {{- else }}
+  name: allow-analytics-{{ $framework }}
+  {{- end }}
+  namespace: default
+spec:
+  selector:
+    matchLabels:
+      app: analytics-{{ $framework }}
+      {{- if eq $.Values.multiInstances true }}
+      version: {{ $instance.name }}
+      {{- end }}
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals: ["*"]
+        namespaces: ["default"]
+    to:
+    - operation:
+        methods: ["GET", "POST", "DELETE"]
+---
+{{- end }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- end }}

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2019-2020 Intel Corporation
+
+---
+
+- name: remove ovs/ovn scripts
+  file:
+    path: "{{ _kubeovn_scripts_dest }}/{{ item }}"
+    state: absent
+  with_items: "{{ _kubeovn_scripts }}"

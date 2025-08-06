@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2020 Intel Corporation
+
+---
+- name: remove cAdvisor certificates
+  file:
+    path: "{{ openness_dir }}/certs/telemetry/cadvisor"
+    state: absent

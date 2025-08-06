@@ -1,0 +1,1466 @@
+2022-03-25 10:47:08,733 p=31314 u=root n=ansible | ansible-playbook 2.9.27
+  config file = /root/converged-edge-experience-kits/ansible.cfg
+  configured module search path = [u'/root/.ansible/plugins/modules', u'/usr/share/ansible/plugins/modules']
+  ansible python module location = /usr/lib/python2.7/site-packages/ansible
+  executable location = /bin/ansible-playbook
+  python version = 2.7.5 (default, Nov 16 2020, 22:23:17) [GCC 4.8.5 20150623 (Red Hat 4.8.5-44)]
+2022-03-25 10:47:08,734 p=31314 u=root n=ansible | Using /root/converged-edge-experience-kits/ansible.cfg as config file
+2022-03-25 10:47:09,936 p=31314 u=root n=ansible | Skipping callback 'actionable', as we already have a stdout callback.
+2022-03-25 10:47:09,937 p=31314 u=root n=ansible | Skipping callback 'counter_enabled', as we already have a stdout callback.
+2022-03-25 10:47:09,937 p=31314 u=root n=ansible | Skipping callback 'debug', as we already have a stdout callback.
+2022-03-25 10:47:09,937 p=31314 u=root n=ansible | Skipping callback 'dense', as we already have a stdout callback.
+2022-03-25 10:47:09,937 p=31314 u=root n=ansible | Skipping callback 'dense', as we already have a stdout callback.
+2022-03-25 10:47:09,937 p=31314 u=root n=ansible | Skipping callback 'full_skip', as we already have a stdout callback.
+2022-03-25 10:47:09,937 p=31314 u=root n=ansible | Skipping callback 'json', as we already have a stdout callback.
+2022-03-25 10:47:09,937 p=31314 u=root n=ansible | Skipping callback 'minimal', as we already have a stdout callback.
+2022-03-25 10:47:09,938 p=31314 u=root n=ansible | Skipping callback 'null', as we already have a stdout callback.
+2022-03-25 10:47:09,938 p=31314 u=root n=ansible | Skipping callback 'oneline', as we already have a stdout callback.
+2022-03-25 10:47:09,938 p=31314 u=root n=ansible | Skipping callback 'selective', as we already have a stdout callback.
+2022-03-25 10:47:09,938 p=31314 u=root n=ansible | Skipping callback 'skippy', as we already have a stdout callback.
+2022-03-25 10:47:09,938 p=31314 u=root n=ansible | Skipping callback 'stderr', as we already have a stdout callback.
+2022-03-25 10:47:09,938 p=31314 u=root n=ansible | Skipping callback 'unixy', as we already have a stdout callback.
+2022-03-25 10:47:09,938 p=31314 u=root n=ansible | Skipping callback 'yaml', as we already have a stdout callback.
+2022-03-25 10:47:09,938 p=31314 u=root n=ansible | PLAYBOOK: single_node_network_edge.yml ***************************************************************************************************************************************************
+2022-03-25 10:47:09,939 p=31314 u=root n=ansible | 3 plays in single_node_network_edge.yml
+2022-03-25 10:47:09,944 p=31314 u=root n=ansible | PLAY [edgenode_group] ********************************************************************************************************************************************************************
+2022-03-25 10:47:10,008 p=31314 u=root n=ansible | TASK [Gathering Facts] *******************************************************************************************************************************************************************
+2022-03-25 10:47:11,570 p=31314 u=root n=ansible | ok: [edgeapp]
+2022-03-25 10:47:11,584 p=31314 u=root n=ansible | TASK [set node name] *********************************************************************************************************************************************************************
+2022-03-25 10:47:11,654 p=31314 u=root n=ansible | ok: [edgeapp] => {
+    "ansible_facts": {
+        "node_name": "edge"
+    }, 
+    "changed": false
+}
+2022-03-25 10:47:11,668 p=31314 u=root n=ansible | TASK [create helper variable] ************************************************************************************************************************************************************
+2022-03-25 10:47:11,689 p=31314 u=root n=ansible | ok: [edgeapp] => {
+    "ansible_facts": {
+        "single_node_deployment": true
+    }, 
+    "changed": false
+}
+2022-03-25 10:47:11,702 p=31314 u=root n=ansible | TASK [check deployment settings] *********************************************************************************************************************************************************
+2022-03-25 10:47:11,738 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/tasks/settings_check_ne.yml for edgeapp
+2022-03-25 10:47:11,752 p=31314 u=root n=ansible | TASK [check common settings] *************************************************************************************************************************************************************
+2022-03-25 10:47:11,782 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/./tasks/settings_check_common.yml for edgeapp
+2022-03-25 10:47:11,797 p=31314 u=root n=ansible | TASK [fail if more than 1 controller] ****************************************************************************************************************************************************
+2022-03-25 10:47:11,863 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:11,879 p=31314 u=root n=ansible | TASK [validate hostname] *****************************************************************************************************************************************************************
+2022-03-25 10:47:11,909 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/./tasks/precheck_hostname.yml for edgeapp
+2022-03-25 10:47:11,922 p=31314 u=root n=ansible | TASK [fail if hostname is localhost] *****************************************************************************************************************************************************
+2022-03-25 10:47:11,984 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:12,000 p=31314 u=root n=ansible | TASK [check /etc/hosts for ipv4 hostname] ************************************************************************************************************************************************
+2022-03-25 10:47:12,465 p=31314 u=root n=ansible | ok: [edgeapp] => {
+    "changed": false, 
+    "cmd": "grep -E \"127\\.0\\.0\\.1.*edge\" /etc/hosts", 
+    "delta": "0:00:00.008919", 
+    "end": "2022-03-25 10:47:12.435664", 
+    "failed_when_result": false, 
+    "rc": 0, 
+    "start": "2022-03-25 10:47:12.426745"
+}
+
+STDOUT:
+
+127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4 edge edgeapp
+
+2022-03-25 10:47:12,478 p=31314 u=root n=ansible | TASK [check /etc/hosts for ipv6 hostname] ************************************************************************************************************************************************
+2022-03-25 10:47:12,767 p=31314 u=root n=ansible | ok: [edgeapp] => {
+    "changed": false, 
+    "cmd": "grep -E \"::1.*edge\" /etc/hosts", 
+    "delta": "0:00:00.009807", 
+    "end": "2022-03-25 10:47:12.738836", 
+    "failed_when_result": false, 
+    "rc": 0, 
+    "start": "2022-03-25 10:47:12.729029"
+}
+
+STDOUT:
+
+::1         localhost localhost.localdomain localhost6 localhost6.localdomain6 edge edgeapp
+
+2022-03-25 10:47:12,781 p=31314 u=root n=ansible | TASK [fail if hostname missing in /etc/hosts] ********************************************************************************************************************************************
+2022-03-25 10:47:12,847 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:12,860 p=31314 u=root n=ansible | TASK [validate requested CNIs] ***********************************************************************************************************************************************************
+2022-03-25 10:47:12,895 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/./tasks/../roles/kubernetes/cni/tasks/precheck.yml for edgeapp
+2022-03-25 10:47:12,909 p=31314 u=root n=ansible | TASK [fail if no CNI is set up] **********************************************************************************************************************************************************
+2022-03-25 10:47:12,974 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:12,989 p=31314 u=root n=ansible | TASK [fail if first CNI is SRIOV] ********************************************************************************************************************************************************
+2022-03-25 10:47:13,052 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:13,069 p=31314 u=root n=ansible | TASK [fail if kube-ovn isn't a primary CNI (due to kube-ovn's implementation)] ***********************************************************************************************************
+2022-03-25 10:47:13,195 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:13,212 p=31314 u=root n=ansible | TASK [fail if calico isn't a primary CNI] ************************************************************************************************************************************************
+2022-03-25 10:47:13,339 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:13,393 p=31314 u=root n=ansible | TASK [fail if calico-ebpf isn't a primary CNI (calico-ebpf works as primary only)] *******************************************************************************************************
+2022-03-25 10:47:13,461 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:13,480 p=31314 u=root n=ansible | TASK [load kubernetes/cni defaults] ******************************************************************************************************************************************************
+2022-03-25 10:47:13,505 p=31314 u=root n=ansible | ok: [edgeapp] => {
+    "ansible_facts": {
+        "defaults": {
+            "_available_kubernetes_cnis": [
+                "kubeovn", 
+                "weavenet", 
+                "sriov", 
+                "flannel", 
+                "calico", 
+                "userspace", 
+                "ovn4nfv"
+            ], 
+            "_cni_normal_path": [
+                "."
+            ], 
+            "_cni_offline_path": [
+                "./roles", 
+                "./oek/roles"
+            ], 
+            "kubernetes_cnis": []
+        }
+    }, 
+    "ansible_included_var_files": [
+        "/root/converged-edge-experience-kits/roles/kubernetes/cni/tasks/../defaults/main.yml"
+    ], 
+    "changed": false
+}
+2022-03-25 10:47:13,517 p=31314 u=root n=ansible | TASK [fail if requested CNI is not available] ********************************************************************************************************************************************
+2022-03-25 10:47:13,585 p=31314 u=root n=ansible | skipping: [edgeapp] => (item=kubeovn)  => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "item": "kubeovn", 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:13,601 p=31314 u=root n=ansible | TASK [load biosfw vars] ******************************************************************************************************************************************************************
+2022-03-25 10:47:13,664 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:13,682 p=31314 u=root n=ansible | TASK [check syscfg_package.zip] **********************************************************************************************************************************************************
+2022-03-25 10:47:13,751 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:13,767 p=31314 u=root n=ansible | TASK [fail if file not present] **********************************************************************************************************************************************************
+2022-03-25 10:47:13,834 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:13,849 p=31314 u=root n=ansible | TASK [check deployment settings for single node deployment] ******************************************************************************************************************************
+2022-03-25 10:47:13,879 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/tasks/settings_check_ne_single_node.yml for edgeapp
+2022-03-25 10:47:13,896 p=31314 u=root n=ansible | TASK [fail if `edgenode_group` doesn't contain only one node] ****************************************************************************************************************************
+2022-03-25 10:47:13,963 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:13,978 p=31314 u=root n=ansible | TASK [fail if controller and node are not the same machine] ******************************************************************************************************************************
+2022-03-25 10:47:14,057 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:14,069 p=31314 u=root n=ansible | TASK [fail if controller and node are not different entries in the inventory] ************************************************************************************************************
+2022-03-25 10:47:14,134 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:14,152 p=31314 u=root n=ansible | TASK [print deployment settings] *********************************************************************************************************************************************************
+2022-03-25 10:47:14,183 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/tasks/print_vars.yml for edgeapp
+2022-03-25 10:47:14,217 p=31314 u=root n=ansible | TASK [print group_vars] ******************************************************************************************************************************************************************
+2022-03-25 10:47:14,296 p=31314 u=root n=ansible | skipping: [edgeapp] => (item={u'group': u'root', u'uid': 0, u'selevel': u's0', u'seuser': u'unconfined_u', u'serole': u'object_r', u'state': u'directory', u'gid': 0, u'mode': u'0755', u'setype': u'admin_home_t', u'mtime': 1648205228.392078, u'owner': u'root', u'path': u'all', u'size': 57, u'root': u'/root/converged-edge-experience-kits/group_vars/', u'ctime': 1648205228.392078})  => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "item": {
+        "ctime": 1648205228.392078, 
+        "gid": 0, 
+        "group": "root", 
+        "mode": "0755", 
+        "mtime": 1648205228.392078, 
+        "owner": "root", 
+        "path": "all", 
+        "root": "/root/converged-edge-experience-kits/group_vars/", 
+        "selevel": "s0", 
+        "serole": "object_r", 
+        "setype": "admin_home_t", 
+        "seuser": "unconfined_u", 
+        "size": 57, 
+        "state": "directory", 
+        "uid": 0
+    }, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:14,300 p=31314 u=root n=ansible | skipping: [edgeapp] => (item={u'group': u'root', u'uid': 0, u'selevel': u's0', u'seuser': u'unconfined_u', u'serole': u'object_r', u'state': u'directory', u'gid': 0, u'mode': u'0755', u'setype': u'admin_home_t', u'mtime': 1648205228.3970778, u'owner': u'root', u'path': u'controller_group', u'size': 57, u'root': u'/root/converged-edge-experience-kits/group_vars/', u'ctime': 1648205228.3970778})  => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "item": {
+        "ctime": 1648205228.3970778, 
+        "gid": 0, 
+        "group": "root", 
+        "mode": "0755", 
+        "mtime": 1648205228.3970778, 
+        "owner": "root", 
+        "path": "controller_group", 
+        "root": "/root/converged-edge-experience-kits/group_vars/", 
+        "selevel": "s0", 
+        "serole": "object_r", 
+        "setype": "admin_home_t", 
+        "seuser": "unconfined_u", 
+        "size": 57, 
+        "state": "directory", 
+        "uid": 0
+    }, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:14,306 p=31314 u=root n=ansible | skipping: [edgeapp] => (item={u'group': u'root', u'uid': 0, u'selevel': u's0', u'seuser': u'unconfined_u', u'serole': u'object_r', u'state': u'directory', u'gid': 0, u'mode': u'0755', u'setype': u'admin_home_t', u'mtime': 1648205228.402078, u'owner': u'root', u'path': u'edgenode_group', u'size': 57, u'root': u'/root/converged-edge-experience-kits/group_vars/', u'ctime': 1648205228.402078})  => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "item": {
+        "ctime": 1648205228.402078, 
+        "gid": 0, 
+        "group": "root", 
+        "mode": "0755", 
+        "mtime": 1648205228.402078, 
+        "owner": "root", 
+        "path": "edgenode_group", 
+        "root": "/root/converged-edge-experience-kits/group_vars/", 
+        "selevel": "s0", 
+        "serole": "object_r", 
+        "setype": "admin_home_t", 
+        "seuser": "unconfined_u", 
+        "size": 57, 
+        "state": "directory", 
+        "uid": 0
+    }, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:14,314 p=31314 u=root n=ansible | skipping: [edgeapp] => (item={u'group': u'root', u'uid': 0, u'selevel': u's0', u'seuser': u'unconfined_u', u'serole': u'object_r', u'state': u'directory', u'gid': 0, u'mode': u'0755', u'setype': u'admin_home_t', u'mtime': 1648131467.658078, u'owner': u'root', u'path': u'edgenode_vca_group', u'size': 28, u'root': u'/root/converged-edge-experience-kits/group_vars/', u'ctime': 1648131467.658078})  => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "item": {
+        "ctime": 1648131467.658078, 
+        "gid": 0, 
+        "group": "root", 
+        "mode": "0755", 
+        "mtime": 1648131467.658078, 
+        "owner": "root", 
+        "path": "edgenode_vca_group", 
+        "root": "/root/converged-edge-experience-kits/group_vars/", 
+        "selevel": "s0", 
+        "serole": "object_r", 
+        "setype": "admin_home_t", 
+        "seuser": "unconfined_u", 
+        "size": 28, 
+        "state": "directory", 
+        "uid": 0
+    }, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:14,551 p=31314 u=root n=ansible | ok: [edgeapp -> localhost] => (item={u'uid': 0, u'selevel': u's0', u'mtime': 1648131467.658078, u'owner': u'root', u'path': u'all/10-default.yml', u'size': 7879, u'src': u'/root/converged-edge-experience-kits/group_vars/all/10-default.yml', u'group': u'root', u'ctime': 1648131467.658078, u'seuser': u'unconfined_u', u'state': u'file', u'serole': u'object_r', u'gid': 0, u'mode': u'0644', u'root': u'/root/converged-edge-experience-kits/group_vars/', u'setype': u'admin_home_t'}) => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "cmd": "set -o pipefail && grep -v -E \"^#|^$|^--|git_repo_token\" \"group_vars/all/10-default.yml\" || true", 
+    "delta": "0:00:00.010849", 
+    "end": "2022-03-25 10:47:14.521416", 
+    "item": {
+        "ctime": 1648131467.658078, 
+        "gid": 0, 
+        "group": "root", 
+        "mode": "0644", 
+        "mtime": 1648131467.658078, 
+        "owner": "root", 
+        "path": "all/10-default.yml", 
+        "root": "/root/converged-edge-experience-kits/group_vars/", 
+        "selevel": "s0", 
+        "serole": "object_r", 
+        "setype": "admin_home_t", 
+        "seuser": "unconfined_u", 
+        "size": 7879, 
+        "src": "/root/converged-edge-experience-kits/group_vars/all/10-default.yml", 
+        "state": "file", 
+        "uid": 0
+    }, 
+    "rc": 0, 
+    "start": "2022-03-25 10:47:14.510567"
+}
+
+STDOUT:
+
+proxy_enable: false
+proxy_remove_old: true
+proxy_http: "http://proxy.example.org:3128"
+proxy_https: "http://proxy.example.org:3129"
+proxy_ftp: "http://proxy.example.org:3128"
+proxy_yum: "{{ proxy_http }}"
+proxy_noproxy: ""
+git_http_proxy: "{{ proxy_http }}"
+os_remove_yum_plugins: true
+git_repo_branch: openness-20.12.02
+always_clean_repository: True
+ntp_enable: false
+ntp_servers: []
+number_of_retries: 10
+retry_delay: 5
+allowed_number_of_k8s_retries: 10
+ptp_sync_enable: False
+istio_noproxy: "istio-sidecar-injector.istio-system.svc"
+kubernetes_cnis:
+  - kubeovn
+calico_cidr: "10.243.0.0/16"
+flannel_cidr: "10.244.0.0/16"
+weavenet_cidr: "10.32.0.0/12"
+kubeovn_cidr: "10.16.0.0/16,100.64.0.0/16,10.96.0.0/12"
+ovn4nfv_cidr: "10.233.64.0/18"
+kubeovn_dpdk: true
+kubeovn_dpdk_socket_mem: "1024,0"
+kubeovn_dpdk_pmd_cpu_mask: "0x4"
+kubeovn_dpdk_lcore_mask: "0x2"
+kubeovn_dpdk_hugepage_size: "2Mi"
+kubeovn_dpdk_hugepages: "1Gi"
+kubeovn_dpdk_resources_requests: "1Gi"
+kubeovn_dpdk_resources_limits: "1Gi"
+calico_ebpf_enabled: false
+fpga_sriov_userspace_enable: false
+fpga_userspace_vf:
+  enabled: false
+  vendor_id: "8086"
+  vf_device_id: "0d90"
+  pf_device_id: "0d8f"
+  vf_number: "2"
+  vf_driver: "vfio-pci"
+sriov_kubevirt_enable: false
+kubevirt_enable: true
+kubevirt_default_pv_dir: /var/vd/
+kubevirt_default_pv_vol_name: vol
+kubevirt_pv_vm_max_num: 64
+k8s_device_plugins_enable: false
+kubernetes_dashboard_enable: false
+disable_dashboard_tls: false
+ne_biosfw_enable: false
+ne_cmk_enable: false
+cmk_num_exclusive_cores: "4"
+cmk_num_shared_cores: "1"
+cmk_host_list: "node01,node02"
+cpu:
+  # CPU policy - possible values: none (disabled), static (default)
+  policy: "static"
+  # Reserved CPUs for K8s and OS daemons - list of reserved CPUs
+  reserved_cpus: "0,1"
+topology_manager:
+  policy: "best-effort"
+openness_dir: "/opt/openness"
+openness_user_group: "openness"
+openness_pods_timeout_min: 15
+ne_opae_fpga_enable: False
+ne_hddl_enable: False
+ne_nfd_enable: True
+ne_helm_charts_default_dir: "{{ openness_dir }}/helm-charts"
+telemetry_grafana_enable: True
+telemetry_pcm_enable: False
+telemetry_flavor: common
+rmd_operator_enable: False
+offline_enable: False
+dns_enable: True
+eaa_enable: True
+docker_images_dir: "{{ openness_dir }}/images-cache"
+kafka_cluster: cluster
+kafka_eaa_user: eaa-kafka
+kafka_secret_timeout_min: 60
+
+2022-03-25 10:47:14,736 p=31314 u=root n=ansible | ok: [edgeapp -> localhost] => (item={u'uid': 0, u'selevel': u's0', u'mtime': 1648205228.392078, u'owner': u'root', u'path': u'all/30_minimal_flavor.yml', u'size': 60, u'src': u'/root/converged-edge-experience-kits/flavors/minimal/all.yml', u'group': u'root', u'ctime': 1648205228.392078, u'seuser': u'unconfined_u', u'state': u'link', u'serole': u'object_r', u'gid': 0, u'mode': u'0777', u'root': u'/root/converged-edge-experience-kits/group_vars/', u'setype': u'admin_home_t'}) => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "cmd": "set -o pipefail && grep -v -E \"^#|^$|^--|git_repo_token\" \"group_vars/all/30_minimal_flavor.yml\" || true", 
+    "delta": "0:00:00.008764", 
+    "end": "2022-03-25 10:47:14.707173", 
+    "item": {
+        "ctime": 1648205228.392078, 
+        "gid": 0, 
+        "group": "root", 
+        "mode": "0777", 
+        "mtime": 1648205228.392078, 
+        "owner": "root", 
+        "path": "all/30_minimal_flavor.yml", 
+        "root": "/root/converged-edge-experience-kits/group_vars/", 
+        "selevel": "s0", 
+        "serole": "object_r", 
+        "setype": "admin_home_t", 
+        "seuser": "unconfined_u", 
+        "size": 60, 
+        "src": "/root/converged-edge-experience-kits/flavors/minimal/all.yml", 
+        "state": "link", 
+        "uid": 0
+    }, 
+    "rc": 0, 
+    "start": "2022-03-25 10:47:14.698409"
+}
+
+STDOUT:
+
+kubeovn_dpdk: false
+kubevirt_enable: false
+telemetry_pcm_enable: false
+
+2022-03-25 10:47:14,931 p=31314 u=root n=ansible | ok: [edgeapp -> localhost] => (item={u'uid': 0, u'selevel': u's0', u'mtime': 1648131467.658078, u'owner': u'root', u'path': u'controller_group/10-default.yml', u'size': 3370, u'src': u'/root/converged-edge-experience-kits/group_vars/controller_group/10-default.yml', u'group': u'root', u'ctime': 1648131467.658078, u'seuser': u'unconfined_u', u'state': u'file', u'serole': u'object_r', u'gid': 0, u'mode': u'0644', u'root': u'/root/converged-edge-experience-kits/group_vars/', u'setype': u'admin_home_t'}) => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "cmd": "set -o pipefail && grep -v -E \"^#|^$|^--|git_repo_token\" \"group_vars/controller_group/10-default.yml\" || true", 
+    "delta": "0:00:00.010473", 
+    "end": "2022-03-25 10:47:14.903153", 
+    "item": {
+        "ctime": 1648131467.658078, 
+        "gid": 0, 
+        "group": "root", 
+        "mode": "0644", 
+        "mtime": 1648131467.658078, 
+        "owner": "root", 
+        "path": "controller_group/10-default.yml", 
+        "root": "/root/converged-edge-experience-kits/group_vars/", 
+        "selevel": "s0", 
+        "serole": "object_r", 
+        "setype": "admin_home_t", 
+        "seuser": "unconfined_u", 
+        "size": 3370, 
+        "src": "/root/converged-edge-experience-kits/group_vars/controller_group/10-default.yml", 
+        "state": "file", 
+        "uid": 0
+    }, 
+    "rc": 0, 
+    "start": "2022-03-25 10:47:14.892680"
+}
+
+STDOUT:
+
+kernel_skip: true
+kernel_repo_url: http://linuxsoft.cern.ch/cern/centos/7.8.2003/rt/CentOS-RT.repo
+kernel_repo_key: http://linuxsoft.cern.ch/cern/centos/7.8.2003/os/x86_64/RPM-GPG-KEY-cern
+kernel_package: kernel-rt-kvm
+kernel_devel_package: kernel-rt-devel
+kernel_version: 3.10.0-1127.19.1.rt56.1116.el7.x86_64
+kernel_dependencies_urls: []
+kernel_dependencies_packages: []
+dpdk_kernel_devel: "http://linuxsoft.cern.ch/centos-vault/7.8.2003/os/x86_64/Packages/kernel-devel-3.10.0-1127.el7.x86_64.rpm"
+ebpf_kernel_package: "https://www.elrepo.org/elrepo-release-7.0-5.el7.elrepo.noarch.rpm"
+hugepage_size: "2M"
+hugepage_amount: "1024"
+default_grub_params: "default_hugepagesz={{ hugepage_size }} hugepagesz={{ hugepage_size }} hugepages={{ hugepage_amount }} intel_iommu=on iommu=pt"
+additional_grub_params: ""
+kubeovn_dpdk_socket_mem: "1024,0"
+os_yum_base_packages:
+  "git2u-all,jq,vim-common,curl,yum-utils,python2-pip,python3,wget,bridge-utils,rsync,\
+  device-mapper-persistent-data,lvm2,moreutils,gcc,python-devel,createrepo,psmisc,bash-completion,patch"
+docker_images: []
+_git_repo_dest: "{{ openness_dir }}/edgenode"
+ne_helm_charts_default_dir: "{{ openness_dir }}/helm-charts"
+
+2022-03-25 10:47:15,114 p=31314 u=root n=ansible | ok: [edgeapp -> localhost] => (item={u'uid': 0, u'selevel': u's0', u'mtime': 1648205228.3970778, u'owner': u'root', u'path': u'controller_group/30_minimal_flavor.yml', u'size': 73, u'src': u'/root/converged-edge-experience-kits/flavors/minimal/controller_group.yml', u'group': u'root', u'ctime': 1648205228.3970778, u'seuser': u'unconfined_u', u'state': u'link', u'serole': u'object_r', u'gid': 0, u'mode': u'0777', u'root': u'/root/converged-edge-experience-kits/group_vars/', u'setype': u'admin_home_t'}) => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "cmd": "set -o pipefail && grep -v -E \"^#|^$|^--|git_repo_token\" \"group_vars/controller_group/30_minimal_flavor.yml\" || true", 
+    "delta": "0:00:00.010488", 
+    "end": "2022-03-25 10:47:15.087291", 
+    "item": {
+        "ctime": 1648205228.3970778, 
+        "gid": 0, 
+        "group": "root", 
+        "mode": "0777", 
+        "mtime": 1648205228.3970778, 
+        "owner": "root", 
+        "path": "controller_group/30_minimal_flavor.yml", 
+        "root": "/root/converged-edge-experience-kits/group_vars/", 
+        "selevel": "s0", 
+        "serole": "object_r", 
+        "setype": "admin_home_t", 
+        "seuser": "unconfined_u", 
+        "size": 73, 
+        "src": "/root/converged-edge-experience-kits/flavors/minimal/controller_group.yml", 
+        "state": "link", 
+        "uid": 0
+    }, 
+    "rc": 0, 
+    "start": "2022-03-25 10:47:15.076803"
+}
+
+STDOUT:
+
+default_grub_params: ""
+
+2022-03-25 10:47:15,293 p=31314 u=root n=ansible | ok: [edgeapp -> localhost] => (item={u'uid': 0, u'selevel': u's0', u'mtime': 1648131467.658078, u'owner': u'root', u'path': u'edgenode_group/10-default.yml', u'size': 4002, u'src': u'/root/converged-edge-experience-kits/group_vars/edgenode_group/10-default.yml', u'group': u'root', u'ctime': 1648131467.658078, u'seuser': u'unconfined_u', u'state': u'file', u'serole': u'object_r', u'gid': 0, u'mode': u'0644', u'root': u'/root/converged-edge-experience-kits/group_vars/', u'setype': u'admin_home_t'}) => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "cmd": "set -o pipefail && grep -v -E \"^#|^$|^--|git_repo_token\" \"group_vars/edgenode_group/10-default.yml\" || true", 
+    "delta": "0:00:00.010403", 
+    "end": "2022-03-25 10:47:15.265916", 
+    "item": {
+        "ctime": 1648131467.658078, 
+        "gid": 0, 
+        "group": "root", 
+        "mode": "0644", 
+        "mtime": 1648131467.658078, 
+        "owner": "root", 
+        "path": "edgenode_group/10-default.yml", 
+        "root": "/root/converged-edge-experience-kits/group_vars/", 
+        "selevel": "s0", 
+        "serole": "object_r", 
+        "setype": "admin_home_t", 
+        "seuser": "unconfined_u", 
+        "size": 4002, 
+        "src": "/root/converged-edge-experience-kits/group_vars/edgenode_group/10-default.yml", 
+        "state": "file", 
+        "uid": 0
+    }, 
+    "rc": 0, 
+    "start": "2022-03-25 10:47:15.255513"
+}
+
+STDOUT:
+
+kernel_skip: false
+kernel_repo_url: http://linuxsoft.cern.ch/cern/centos/7.8.2003/rt/CentOS-RT.repo
+kernel_repo_key:
+  "{{ 'https://www.elrepo.org/RPM-GPG-KEY-elrepo.org' if calico_ebpf_enabled
+  else 'http://linuxsoft.cern.ch/cern/centos/7.8.2003/os/x86_64/RPM-GPG-KEY-cern' }}"
+kernel_package: kernel-rt-kvm
+kernel_devel_package: kernel-rt-devel
+kernel_version: 3.10.0-1127.19.1.rt56.1116.el7.x86_64
+kernel_dependencies_urls: []
+kernel_dependencies_packages: []
+dpdk_kernel_devel: "http://linuxsoft.cern.ch/centos-vault/7.8.2003/os/x86_64/Packages/kernel-devel-3.10.0-1127.el7.x86_64.rpm"
+ebpf_kernel_package: "https://www.elrepo.org/elrepo-release-7.0-5.el7.elrepo.noarch.rpm"
+tuned_skip: false
+tuned_packages:
+  - tuned-2.11.0-8.el7
+  - http://ftp.scientificlinux.org/linux/scientific/7.8/x86_64/os/Packages/tuned-profiles-realtime-2.11.0-8.el7.noarch.rpm
+tuned_profile: realtime
+tuned_vars: |
+  isolated_cores=2-3
+  nohz=on
+  nohz_full=2-3
+hugepage_size: "2M"
+hugepage_amount: "2048"
+default_grub_params: "default_hugepagesz={{ hugepage_size }} hugepagesz={{ hugepage_size }} hugepages={{ hugepage_amount }} intel_iommu=on iommu=pt rdt=l3cat"
+additional_grub_params: ""
+os_yum_base_packages:
+  "vim-common,curl,yum-utils,device-mapper-persistent-data,lvm2,python2-pip,python3,wget,bridge-utils,\
+  boost-devel,pcre-devel,zlib-devel,glib2-devel,autoconf,automake,libtool,flex,bison,git2u-all,cmake,pciutils,\
+  python-websocket-client,jsoncpp-devel,fcgi-devel,hiredis-devel,numactl-devel,gcc-c++,psmisc,python-httplib2,pixman-devel,\
+  moreutils,jq,python-devel,createrepo,psmisc,bash-completion,rsync"
+_os_yum_exclude_rpm_packages: "exclude=kernel-3* kernel-rt* kernel-rt-kvm* kernel-rt-devel*"
+docker_images: []
+_git_repo_dest: "{{ openness_dir }}/edgenode"
+
+2022-03-25 10:47:15,481 p=31314 u=root n=ansible | ok: [edgeapp -> localhost] => (item={u'uid': 0, u'selevel': u's0', u'mtime': 1648205228.402078, u'owner': u'root', u'path': u'edgenode_group/30_minimal_flavor.yml', u'size': 71, u'src': u'/root/converged-edge-experience-kits/flavors/minimal/edgenode_group.yml', u'group': u'root', u'ctime': 1648205228.402078, u'seuser': u'unconfined_u', u'state': u'link', u'serole': u'object_r', u'gid': 0, u'mode': u'0777', u'root': u'/root/converged-edge-experience-kits/group_vars/', u'setype': u'admin_home_t'}) => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "cmd": "set -o pipefail && grep -v -E \"^#|^$|^--|git_repo_token\" \"group_vars/edgenode_group/30_minimal_flavor.yml\" || true", 
+    "delta": "0:00:00.010489", 
+    "end": "2022-03-25 10:47:15.457269", 
+    "item": {
+        "ctime": 1648205228.402078, 
+        "gid": 0, 
+        "group": "root", 
+        "mode": "0777", 
+        "mtime": 1648205228.402078, 
+        "owner": "root", 
+        "path": "edgenode_group/30_minimal_flavor.yml", 
+        "root": "/root/converged-edge-experience-kits/group_vars/", 
+        "selevel": "s0", 
+        "serole": "object_r", 
+        "setype": "admin_home_t", 
+        "seuser": "unconfined_u", 
+        "size": 71, 
+        "src": "/root/converged-edge-experience-kits/flavors/minimal/edgenode_group.yml", 
+        "state": "link", 
+        "uid": 0
+    }, 
+    "rc": 0, 
+    "start": "2022-03-25 10:47:15.446780"
+}
+
+STDOUT:
+
+kernel_skip: true
+tuned_skip: true
+default_grub_params: ""
+
+2022-03-25 10:47:15,662 p=31314 u=root n=ansible | ok: [edgeapp -> localhost] => (item={u'uid': 0, u'selevel': u's0', u'mtime': 1648131467.658078, u'owner': u'root', u'path': u'edgenode_vca_group/10-default.yml', u'size': 945, u'src': u'/root/converged-edge-experience-kits/group_vars/edgenode_vca_group/10-default.yml', u'group': u'root', u'ctime': 1648131467.658078, u'seuser': u'unconfined_u', u'state': u'file', u'serole': u'object_r', u'gid': 0, u'mode': u'0644', u'root': u'/root/converged-edge-experience-kits/group_vars/', u'setype': u'admin_home_t'}) => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "cmd": "set -o pipefail && grep -v -E \"^#|^$|^--|git_repo_token\" \"group_vars/edgenode_vca_group/10-default.yml\" || true", 
+    "delta": "0:00:00.010810", 
+    "end": "2022-03-25 10:47:15.640526", 
+    "item": {
+        "ctime": 1648131467.658078, 
+        "gid": 0, 
+        "group": "root", 
+        "mode": "0644", 
+        "mtime": 1648131467.658078, 
+        "owner": "root", 
+        "path": "edgenode_vca_group/10-default.yml", 
+        "root": "/root/converged-edge-experience-kits/group_vars/", 
+        "selevel": "s0", 
+        "serole": "object_r", 
+        "setype": "admin_home_t", 
+        "seuser": "unconfined_u", 
+        "size": 945, 
+        "src": "/root/converged-edge-experience-kits/group_vars/edgenode_vca_group/10-default.yml", 
+        "state": "file", 
+        "uid": 0
+    }, 
+    "rc": 0, 
+    "start": "2022-03-25 10:47:15.629716"
+}
+
+STDOUT:
+
+os_yum_base_packages:
+  "vim-common,curl,yum-utils,device-mapper-persistent-data,lvm2,python2-pip,wget,bridge-utils,\
+  boost-devel,pcre-devel,zlib-devel,glib2-devel,autoconf,automake,libtool,flex,bison,git,cmake,pciutils,\
+  python-websocket-client,jsoncpp-devel,fcgi-devel,hiredis-devel,numactl-devel,gcc-c++,psmisc,python-httplib2,pixman-devel,\
+  moreutils,jq,python-devel,createrepo,psmisc,sshpass,bash-completion,rsync"
+_os_yum_exclude_rpm_packages: "exclude=kernel-3* kernel-rt* kernel-rt-kvm* kernel-rt-devel*"
+os_remove_yum_plugins: true
+docker_images: []
+git_repo_branch: openness-20.12.02
+_git_repo_dest: "{{ openness_dir }}/edgenode"
+
+2022-03-25 10:47:15,700 p=31314 u=root n=ansible | TASK [print host_vars] *******************************************************************************************************************************************************************
+2022-03-25 10:47:15,773 p=31314 u=root n=ansible | skipping: [edgeapp] => (item={u'uid': 0, u'selevel': u's0', u'mtime': 1648131467.659078, u'owner': u'root', u'path': u'_example_variables.yml', u'size': 1750, u'src': u'/root/converged-edge-experience-kits/host_vars/_example_variables.yml', u'group': u'root', u'ctime': 1648131467.659078, u'seuser': u'unconfined_u', u'state': u'file', u'serole': u'object_r', u'gid': 0, u'mode': u'0644', u'root': u'/root/converged-edge-experience-kits/host_vars/', u'setype': u'admin_home_t'})  => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "item": {
+        "ctime": 1648131467.659078, 
+        "gid": 0, 
+        "group": "root", 
+        "mode": "0644", 
+        "mtime": 1648131467.659078, 
+        "owner": "root", 
+        "path": "_example_variables.yml", 
+        "root": "/root/converged-edge-experience-kits/host_vars/", 
+        "selevel": "s0", 
+        "serole": "object_r", 
+        "setype": "admin_home_t", 
+        "seuser": "unconfined_u", 
+        "size": 1750, 
+        "src": "/root/converged-edge-experience-kits/host_vars/_example_variables.yml", 
+        "state": "file", 
+        "uid": 0
+    }, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:15,959 p=31314 u=root n=ansible | ok: [edgeapp -> localhost] => (item={u'uid': 0, u'selevel': u's0', u'mtime': 1648131467.659078, u'owner': u'root', u'path': u'controller.yml', u'size': 501, u'src': u'/root/converged-edge-experience-kits/host_vars/controller.yml', u'group': u'root', u'ctime': 1648131467.659078, u'seuser': u'unconfined_u', u'state': u'file', u'serole': u'object_r', u'gid': 0, u'mode': u'0644', u'root': u'/root/converged-edge-experience-kits/host_vars/', u'setype': u'admin_home_t'}) => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "cmd": "set -o pipefail && grep -v -E \"^#|^$|^--\" \"host_vars/controller.yml\" || true", 
+    "delta": "0:00:00.010337", 
+    "end": "2022-03-25 10:47:15.933481", 
+    "item": {
+        "ctime": 1648131467.659078, 
+        "gid": 0, 
+        "group": "root", 
+        "mode": "0644", 
+        "mtime": 1648131467.659078, 
+        "owner": "root", 
+        "path": "controller.yml", 
+        "root": "/root/converged-edge-experience-kits/host_vars/", 
+        "selevel": "s0", 
+        "serole": "object_r", 
+        "setype": "admin_home_t", 
+        "seuser": "unconfined_u", 
+        "size": 501, 
+        "src": "/root/converged-edge-experience-kits/host_vars/controller.yml", 
+        "state": "file", 
+        "uid": 0
+    }, 
+    "rc": 0, 
+    "start": "2022-03-25 10:47:15.923144"
+}
+
+STDOUT:
+
+ptp_port:
+ptp_port_gm:
+
+2022-03-25 10:47:16,157 p=31314 u=root n=ansible | ok: [edgeapp -> localhost] => (item={u'uid': 0, u'selevel': u's0', u'mtime': 1648131467.659078, u'owner': u'root', u'path': u'node01.yml', u'size': 1329, u'src': u'/root/converged-edge-experience-kits/host_vars/node01.yml', u'group': u'root', u'ctime': 1648131467.659078, u'seuser': u'unconfined_u', u'state': u'file', u'serole': u'object_r', u'gid': 0, u'mode': u'0644', u'root': u'/root/converged-edge-experience-kits/host_vars/', u'setype': u'admin_home_t'}) => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "cmd": "set -o pipefail && grep -v -E \"^#|^$|^--\" \"host_vars/node01.yml\" || true", 
+    "delta": "0:00:00.010234", 
+    "end": "2022-03-25 10:47:16.130150", 
+    "item": {
+        "ctime": 1648131467.659078, 
+        "gid": 0, 
+        "group": "root", 
+        "mode": "0644", 
+        "mtime": 1648131467.659078, 
+        "owner": "root", 
+        "path": "node01.yml", 
+        "root": "/root/converged-edge-experience-kits/host_vars/", 
+        "selevel": "s0", 
+        "serole": "object_r", 
+        "setype": "admin_home_t", 
+        "seuser": "unconfined_u", 
+        "size": 1329, 
+        "src": "/root/converged-edge-experience-kits/host_vars/node01.yml", 
+        "state": "file", 
+        "uid": 0
+    }, 
+    "rc": 0, 
+    "start": "2022-03-25 10:47:16.119916"
+}
+
+STDOUT:
+
+sriov:
+  network_interfaces: {}
+  interface_subnets: []
+  interface_ips: []
+  network_name: []
+  vm_vf_ports: 0
+ptp_port: ""
+ptp_port_gm:
+ptp_network_transport: "-2"
+gm_ip: ""
+ptp_port_ip: ""
+ptp_port_cidr: ""
+
+2022-03-25 10:47:16,176 p=31314 u=root n=ansible | TASK [print vars about environment] ******************************************************************************************************************************************************
+2022-03-25 10:47:16,244 p=31314 u=root n=ansible | ok: [edgeapp] => {}
+
+MSG:
+
+ansible ver: 2.9.27
+distro: CentOS 7.9
+hostname: edge
+cmdline: {u'LANG': u'en_US.UTF-8', u'console': [u'tty0', u'ttyS0,115200n8', u'ttyS0'], u'net.ifnames': u'0', u'crashkernel': u'auto', u'BOOT_IMAGE': u'/boot/vmlinuz-3.10.0-1160.el7.x86_64', u'ro': True, u'root': u'UUID=9cff3d69-3769-4ad9-8460-9c54050583f9'}
+interfaces: [u'lo', u'docker0', u'eth0']
+memory: {u'real': {u'total': 15884, u'free': 12351, u'used': 3533}, u'swap': {u'cached': 0, u'total': 0, u'used': 0, u'free': 0}, u'nocache': {u'used': 1322, u'free': 14562}}
+cpu: [u'0', u'GenuineIntel', u'Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz', u'1', u'GenuineIntel', u'Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz', u'2', u'GenuineIntel', u'Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz', u'3', u'GenuineIntel', u'Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz', u'4', u'GenuineIntel', u'Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz', u'5', u'GenuineIntel', u'Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz', u'6', u'GenuineIntel', u'Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz', u'7', u'GenuineIntel', u'Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz']
+
+
+2022-03-25 10:47:16,247 p=31314 u=root n=ansible | META: ran handlers
+2022-03-25 10:47:16,263 p=31314 u=root n=ansible | TASK [offline_roles/unpack_offline_package : Check if local offline package exists] ******************************************************************************************************
+2022-03-25 10:47:16,329 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:16,344 p=31314 u=root n=ansible | TASK [offline_roles/unpack_offline_package : Check if checksum file exists] **************************************************************************************************************
+2022-03-25 10:47:16,411 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:16,429 p=31314 u=root n=ansible | TASK [offline_roles/unpack_offline_package : Files not found] ****************************************************************************************************************************
+2022-03-25 10:47:16,489 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:16,506 p=31314 u=root n=ansible | TASK [offline_roles/unpack_offline_package : Create directory for offline package] *******************************************************************************************************
+2022-03-25 10:47:16,568 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:16,589 p=31314 u=root n=ansible | TASK [offline_roles/unpack_offline_package : Copy Offline Package] ***********************************************************************************************************************
+2022-03-25 10:47:16,648 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:16,665 p=31314 u=root n=ansible | TASK [offline_roles/unpack_offline_package : Copy Offline Package checksum hash number] **************************************************************************************************
+2022-03-25 10:47:16,729 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:16,745 p=31314 u=root n=ansible | TASK [offline_roles/unpack_offline_package : Get expected checksum hash value] ***********************************************************************************************************
+2022-03-25 10:47:16,808 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:16,822 p=31314 u=root n=ansible | TASK [offline_roles/unpack_offline_package : Retrive Checksum of file] *******************************************************************************************************************
+2022-03-25 10:47:16,885 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:16,900 p=31314 u=root n=ansible | TASK [offline_roles/unpack_offline_package : Compare the expected checksum vs checksum of file.] *****************************************************************************************
+2022-03-25 10:47:16,966 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:16,985 p=31314 u=root n=ansible | TASK [offline_roles/unpack_offline_package : Unarchive a file on the remote machine] *****************************************************************************************************
+2022-03-25 10:47:17,060 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:17,075 p=31314 u=root n=ansible | TASK [offline_roles/unpack_offline_package : Remove packed package] **********************************************************************************************************************
+2022-03-25 10:47:17,153 p=31314 u=root n=ansible | skipping: [edgeapp] => (item=opcdownloads.tar.gz)  => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "item": "opcdownloads.tar.gz", 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:17,159 p=31314 u=root n=ansible | skipping: [edgeapp] => (item=checksum.txt)  => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "item": "checksum.txt", 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:17,172 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Check if local offline package exists] ******************************************************************************************************
+2022-03-25 10:47:17,241 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:17,258 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Files not found] ****************************************************************************************************************************
+2022-03-25 10:47:17,324 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:17,344 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : debug] **************************************************************************************************************************************
+2022-03-25 10:47:17,436 p=31314 u=root n=ansible | skipping: [edgeapp] => (item=/opt/opcdownloads//rpms/apr-1.4.8-7.el7.x86_64.rpm)  => {
+    "ansible_loop_var": "item", 
+    "item": "/opt/opcdownloads//rpms/apr-1.4.8-7.el7.x86_64.rpm"
+}
+2022-03-25 10:47:17,439 p=31314 u=root n=ansible | skipping: [edgeapp] => (item=/opt/opcdownloads//rpms/apr-util-1.5.2-6.el7.x86_64.rpm)  => {
+    "ansible_loop_var": "item", 
+    "item": "/opt/opcdownloads//rpms/apr-util-1.5.2-6.el7.x86_64.rpm"
+}
+2022-03-25 10:47:17,444 p=31314 u=root n=ansible | skipping: [edgeapp] => (item=/opt/opcdownloads//rpms/mailcap-2.1.41-2.el7.noarch.rpm)  => {
+    "ansible_loop_var": "item", 
+    "item": "/opt/opcdownloads//rpms/mailcap-2.1.41-2.el7.noarch.rpm"
+}
+2022-03-25 10:47:17,449 p=31314 u=root n=ansible | skipping: [edgeapp] => (item=/opt/opcdownloads//rpms/tcl-8.5.13-8.el7.x86_64.rpm)  => {
+    "ansible_loop_var": "item", 
+    "item": "/opt/opcdownloads//rpms/tcl-8.5.13-8.el7.x86_64.rpm"
+}
+2022-03-25 10:47:17,455 p=31314 u=root n=ansible | skipping: [edgeapp] => (item=/opt/opcdownloads//rpms/httpd-tools-2.4.6-97.el7.centos.x86_64.rpm)  => {
+    "ansible_loop_var": "item", 
+    "item": "/opt/opcdownloads//rpms/httpd-tools-2.4.6-97.el7.centos.x86_64.rpm"
+}
+2022-03-25 10:47:17,459 p=31314 u=root n=ansible | skipping: [edgeapp] => (item=/opt/opcdownloads//rpms/httpd-2.4.6-97.el7.centos.x86_64.rpm)  => {
+    "ansible_loop_var": "item", 
+    "item": "/opt/opcdownloads//rpms/httpd-2.4.6-97.el7.centos.x86_64.rpm"
+}
+2022-03-25 10:47:17,465 p=31314 u=root n=ansible | skipping: [edgeapp] => (item=/opt/opcdownloads//rpms/mod_ssl-2.4.6-97.el7.centos.x86_64.rpm)  => {
+    "ansible_loop_var": "item", 
+    "item": "/opt/opcdownloads//rpms/mod_ssl-2.4.6-97.el7.centos.x86_64.rpm"
+}
+2022-03-25 10:47:17,473 p=31314 u=root n=ansible | skipping: [edgeapp] => (item=/opt/opcdownloads//rpms/expect-5.45-14.el7_1.x86_64.rpm)  => {
+    "ansible_loop_var": "item", 
+    "item": "/opt/opcdownloads//rpms/expect-5.45-14.el7_1.x86_64.rpm"
+}
+2022-03-25 10:47:17,475 p=31314 u=root n=ansible | skipping: [edgeapp] => {}
+
+MSG:
+
+All items completed
+
+2022-03-25 10:47:17,487 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Install yum plugin] *************************************************************************************************************************
+2022-03-25 10:47:17,555 p=31538 u=root n=ansible | [DEPRECATION WARNING]: Invoking "yum" only once while using a loop via squash_actions is deprecated. Instead of using a loop to supply multiple items and specifying `name: "{{ item 
+}}"`, please use `name: '{{ _yum_localinstall_plugin }}'` and remove the loop. This feature will be removed in version 2.11. Deprecation warnings can be disabled by setting 
+deprecation_warnings=False in ansible.cfg.
+2022-03-25 10:47:17,577 p=31314 u=root n=ansible | skipping: [edgeapp] => (item=[])  => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "item": [], 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:17,593 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Install HTTP server and ssl mod packages] ***************************************************************************************************
+2022-03-25 10:47:17,663 p=31540 u=root n=ansible | [DEPRECATION WARNING]: Invoking "yum" only once while using a loop via squash_actions is deprecated. Instead of using a loop to supply multiple items and specifying `name: "{{ item 
+}}"`, please use `name: '{{ _httpd_packages }}'` and remove the loop. This feature will be removed in version 2.11. Deprecation warnings can be disabled by setting 
+deprecation_warnings=False in ansible.cfg.
+2022-03-25 10:47:17,694 p=31314 u=root n=ansible | skipping: [edgeapp] => (item=[])  => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "item": [], 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:17,710 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Start HTTP server] **************************************************************************************************************************
+2022-03-25 10:47:17,779 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:17,794 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Enable HTTP server] *************************************************************************************************************************
+2022-03-25 10:47:17,860 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:17,874 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Follow all symlinks] ************************************************************************************************************************
+2022-03-25 10:47:17,943 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:17,960 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Delete welcome page] ************************************************************************************************************************
+2022-03-25 10:47:18,027 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:18,041 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Create template directory for installing ssl] ***********************************************************************************************
+2022-03-25 10:47:18,111 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:18,127 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Copy expect scripts to controller] **********************************************************************************************************
+2022-03-25 10:47:18,189 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:18,206 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Generate the ssl certificate] ***************************************************************************************************************
+2022-03-25 10:47:18,268 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:18,285 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Change files mode] **************************************************************************************************************************
+2022-03-25 10:47:18,357 p=31314 u=root n=ansible | skipping: [edgeapp] => (item=localhost.key)  => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "item": "localhost.key", 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:18,360 p=31314 u=root n=ansible | skipping: [edgeapp] => (item=localhost.crt)  => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "item": "localhost.crt", 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:18,376 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Check if the ssl certificate exists in the local trust list] ********************************************************************************
+2022-03-25 10:47:18,443 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:18,462 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Copy the target crt file into the path for httpd] *******************************************************************************************
+2022-03-25 10:47:18,529 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:18,548 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Add the certificate into local trust list] **************************************************************************************************
+2022-03-25 10:47:18,612 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:18,627 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Restart HTTP server] ************************************************************************************************************************
+2022-03-25 10:47:18,692 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:18,707 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : fetch the crt file back to ansible host] ****************************************************************************************************
+2022-03-25 10:47:18,776 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:18,792 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Copy RPMs from Offline Package to HTTP server] **********************************************************************************************
+2022-03-25 10:47:18,855 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:18,871 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Copy PIP packages from Offline Package to HTTP server] **************************************************************************************
+2022-03-25 10:47:18,941 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:18,957 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Find all images] ****************************************************************************************************************************
+2022-03-25 10:47:19,025 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:19,042 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Delete file] ********************************************************************************************************************************
+2022-03-25 10:47:19,106 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:19,122 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Create file] ********************************************************************************************************************************
+2022-03-25 10:47:19,187 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:19,197 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Populate file] ******************************************************************************************************************************
+2022-03-25 10:47:19,265 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:19,279 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Copy Docker files from Offline Package to HTTP server] **************************************************************************************
+2022-03-25 10:47:19,341 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:19,355 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Copy Helm charts from Offline Package to HTTP server] ***************************************************************************************
+2022-03-25 10:47:19,421 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:19,436 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Copy yaml files from Offline Package to HTTP server] ****************************************************************************************
+2022-03-25 10:47:19,501 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:19,517 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Copy other files from Offline Package to HTTP server] ***************************************************************************************
+2022-03-25 10:47:19,583 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:19,594 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Copy go modules from Offline Package to HTTP server] ****************************************************************************************
+2022-03-25 10:47:19,660 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:19,672 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Create template directory] ******************************************************************************************************************
+2022-03-25 10:47:19,737 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:19,749 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Instal create repo] *************************************************************************************************************************
+2022-03-25 10:47:19,819 p=31592 u=root n=ansible | [DEPRECATION WARNING]: Invoking "yum" only once while using a loop via squash_actions is deprecated. Instead of using a loop to supply multiple items and specifying `name: "{{ item 
+}}"`, please use `name: '{{ _create_repo_packages }}'` and remove the loop. This feature will be removed in version 2.11. Deprecation warnings can be disabled by setting 
+deprecation_warnings=False in ansible.cfg.
+2022-03-25 10:47:19,844 p=31314 u=root n=ansible | skipping: [edgeapp] => (item=[])  => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "item": [], 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:19,860 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : Createrepo] *********************************************************************************************************************************
+2022-03-25 10:47:19,926 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:19,942 p=31314 u=root n=ansible | TASK [offline_roles/local_fileshare_server : open common firewall ports] *****************************************************************************************************************
+2022-03-25 10:47:20,008 p=31314 u=root n=ansible | skipping: [edgeapp] => (item=443/tcp)  => {
+    "ansible_loop_var": "item", 
+    "changed": false, 
+    "item": "443/tcp", 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:20,022 p=31314 u=root n=ansible | TASK [offline_roles/trust_ssl_list : Copy crt file to nodes] *****************************************************************************************************************************
+2022-03-25 10:47:20,086 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:20,100 p=31314 u=root n=ansible | TASK [offline_roles/trust_ssl_list : Check if the ssl certificate exists in the local trust list] ****************************************************************************************
+2022-03-25 10:47:20,165 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:20,182 p=31314 u=root n=ansible | TASK [offline_roles/trust_ssl_list : Add ssl certificate into local trust list'] *********************************************************************************************************
+2022-03-25 10:47:20,249 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:20,265 p=31314 u=root n=ansible | TASK [offline_roles/yum_repo_enable : Find repo files] ***********************************************************************************************************************************
+2022-03-25 10:47:20,331 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:20,346 p=31314 u=root n=ansible | TASK [offline_roles/yum_repo_enable : Rename origin repos] *******************************************************************************************************************************
+2022-03-25 10:47:20,416 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:20,431 p=31314 u=root n=ansible | TASK [offline_roles/yum_repo_enable : Copy sample repo file] *****************************************************************************************************************************
+2022-03-25 10:47:20,494 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:20,510 p=31314 u=root n=ansible | TASK [offline_roles/yum_repo_enable : Replace IP of local repo] **************************************************************************************************************************
+2022-03-25 10:47:20,571 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:20,588 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : debug] ****************************************************************************************************************************************************
+2022-03-25 10:47:20,613 p=31314 u=root n=ansible | ok: [edgeapp] => {}
+
+MSG:
+
+Setting up OS
+
+2022-03-25 10:47:20,628 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : include_tasks] ********************************************************************************************************************************************
+2022-03-25 10:47:20,654 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/roles/machine_setup/os_setup/tasks/disable_swap.yml for edgeapp
+2022-03-25 10:47:20,676 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Disable SWAP (current session) (1/2)] *********************************************************************************************************************
+2022-03-25 10:47:20,915 p=31314 u=root n=ansible | changed: [edgeapp] => {
+    "changed": true, 
+    "cmd": [
+        "swapoff", 
+        "-a"
+    ], 
+    "delta": "0:00:00.008589", 
+    "end": "2022-03-25 10:47:20.893024", 
+    "rc": 0, 
+    "start": "2022-03-25 10:47:20.884435"
+}
+2022-03-25 10:47:20,929 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Disable SWAP (in /etc/fstab) (2/2)] ***********************************************************************************************************************
+2022-03-25 10:47:21,331 p=31314 u=root n=ansible | ok: [edgeapp] => {
+    "changed": false
+}
+2022-03-25 10:47:21,346 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : include_tasks] ********************************************************************************************************************************************
+2022-03-25 10:47:21,381 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/roles/machine_setup/os_setup/tasks/disable_selinux.yml for edgeapp
+2022-03-25 10:47:21,397 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Set SELinux to permissive mode (till next reboot) (1/2)] **************************************************************************************************
+2022-03-25 10:47:21,595 p=31314 u=root n=ansible | ok: [edgeapp] => {
+    "changed": false, 
+    "cmd": [
+        "setenforce", 
+        "0"
+    ], 
+    "delta": "0:00:00.007262", 
+    "end": "2022-03-25 10:47:21.569804", 
+    "rc": 0, 
+    "start": "2022-03-25 10:47:21.562542"
+}
+2022-03-25 10:47:21,608 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Set SELinux to permissive mode permanently (2/2)] *********************************************************************************************************
+2022-03-25 10:47:22,215 p=31314 u=root n=ansible | ok: [edgeapp] => {
+    "changed": false, 
+    "configfile": "/etc/selinux/config", 
+    "policy": "targeted", 
+    "reboot_required": false, 
+    "state": "permissive"
+}
+2022-03-25 10:47:22,228 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : include_tasks] ********************************************************************************************************************************************
+2022-03-25 10:47:22,264 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/roles/machine_setup/os_setup/tasks/build_noproxy.yml for edgeapp
+2022-03-25 10:47:22,280 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Adding kubernetes default CIDR to noproxy] ****************************************************************************************************************
+2022-03-25 10:47:22,353 p=31314 u=root n=ansible | ok: [edgeapp] => {
+    "ansible_facts": {
+        "_base_noproxy": "localhost,virt-api,.svc,.svc.cluster.local,cdi-api,127.0.0.1,10.96.0.0/12,10.32.0.0/12"
+    }, 
+    "changed": false
+}
+2022-03-25 10:47:22,365 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Adding kubeovn CIDR to noproxy] ***************************************************************************************************************************
+2022-03-25 10:47:22,434 p=31314 u=root n=ansible | ok: [edgeapp] => {
+    "ansible_facts": {
+        "_base_noproxy": "localhost,virt-api,.svc,.svc.cluster.local,cdi-api,127.0.0.1,10.96.0.0/12,10.32.0.0/12,10.16.0.0/16,100.64.0.0/16,10.96.0.0/12"
+    }, 
+    "changed": false
+}
+2022-03-25 10:47:22,452 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Adding weavenet CIDR to noproxy] **************************************************************************************************************************
+2022-03-25 10:47:22,524 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:22,540 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Adding VCA CIDR to noproxy] *******************************************************************************************************************************
+2022-03-25 10:47:22,613 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:22,628 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Adding calico CIDR to noproxy] ****************************************************************************************************************************
+2022-03-25 10:47:22,704 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:22,719 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Adding flannel CIDR to noproxy] ***************************************************************************************************************************
+2022-03-25 10:47:22,792 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:22,813 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Adding ovn4nfv CIDR to noproxy] ***************************************************************************************************************************
+2022-03-25 10:47:22,881 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:22,898 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Adding istio_noproxy to noproxy] **************************************************************************************************************************
+2022-03-25 10:47:22,961 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:22,977 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Adding base noproxy setting to user defined ones] *********************************************************************************************************
+2022-03-25 10:47:23,043 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:23,059 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Adding base noproxy setting to user defined ones] *********************************************************************************************************
+2022-03-25 10:47:23,131 p=31314 u=root n=ansible | ok: [edgeapp] => {
+    "ansible_facts": {
+        "proxy_noproxy": "localhost,virt-api,.svc,.svc.cluster.local,cdi-api,127.0.0.1,10.96.0.0/12,10.32.0.0/12,10.16.0.0/16,100.64.0.0/16,10.96.0.0/12"
+    }, 
+    "changed": false
+}
+2022-03-25 10:47:23,146 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Build noproxy result] *************************************************************************************************************************************
+2022-03-25 10:47:23,213 p=31314 u=root n=ansible | ok: [edgeapp] => {}
+
+MSG:
+
+Final noproxy value:localhost,virt-api,.svc,.svc.cluster.local,cdi-api,127.0.0.1,10.96.0.0/12,10.32.0.0/12,10.16.0.0/16,100.64.0.0/16,10.96.0.0/12 
+
+2022-03-25 10:47:23,228 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : include_tasks] ********************************************************************************************************************************************
+2022-03-25 10:47:23,265 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/roles/machine_setup/os_setup/tasks/proxy_yum_remove.yml for edgeapp
+2022-03-25 10:47:23,286 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Remove yum.conf proxy settings] ***************************************************************************************************************************
+2022-03-25 10:47:23,667 p=31314 u=root n=ansible | ok: [edgeapp] => {
+    "backup": "", 
+    "changed": false, 
+    "found": 0
+}
+2022-03-25 10:47:23,684 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : include_tasks] ********************************************************************************************************************************************
+2022-03-25 10:47:23,721 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/roles/machine_setup/os_setup/tasks/proxy_yum_add.yml for edgeapp
+2022-03-25 10:47:23,748 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Add proxy to /etc/yum.conf] *******************************************************************************************************************************
+2022-03-25 10:47:23,819 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:23,837 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : include_tasks] ********************************************************************************************************************************************
+2022-03-25 10:47:23,875 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/roles/machine_setup/os_setup/tasks/proxy_os_env_remove.yml for edgeapp
+2022-03-25 10:47:23,907 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Remove proxy from /etc/environment] ***********************************************************************************************************************
+2022-03-25 10:47:24,170 p=31314 u=root n=ansible | ok: [edgeapp] => (item=http_proxy) => {
+    "ansible_loop_var": "item", 
+    "backup": "", 
+    "changed": false, 
+    "found": 0, 
+    "item": "http_proxy"
+}
+2022-03-25 10:47:24,384 p=31314 u=root n=ansible | ok: [edgeapp] => (item=https_proxy) => {
+    "ansible_loop_var": "item", 
+    "backup": "", 
+    "changed": false, 
+    "found": 0, 
+    "item": "https_proxy"
+}
+2022-03-25 10:47:24,583 p=31314 u=root n=ansible | ok: [edgeapp] => (item=HTTPS_PROXY) => {
+    "ansible_loop_var": "item", 
+    "backup": "", 
+    "changed": false, 
+    "found": 0, 
+    "item": "HTTPS_PROXY"
+}
+2022-03-25 10:47:24,775 p=31314 u=root n=ansible | ok: [edgeapp] => (item=HTTP_PROXY) => {
+    "ansible_loop_var": "item", 
+    "backup": "", 
+    "changed": false, 
+    "found": 0, 
+    "item": "HTTP_PROXY"
+}
+2022-03-25 10:47:24,993 p=31314 u=root n=ansible | ok: [edgeapp] => (item=FTP_PROXY) => {
+    "ansible_loop_var": "item", 
+    "backup": "", 
+    "changed": false, 
+    "found": 0, 
+    "item": "FTP_PROXY"
+}
+2022-03-25 10:47:25,196 p=31314 u=root n=ansible | ok: [edgeapp] => (item=ftp_proxy) => {
+    "ansible_loop_var": "item", 
+    "backup": "", 
+    "changed": false, 
+    "found": 0, 
+    "item": "ftp_proxy"
+}
+2022-03-25 10:47:25,412 p=31314 u=root n=ansible | ok: [edgeapp] => (item=no_proxy) => {
+    "ansible_loop_var": "item", 
+    "backup": "", 
+    "changed": false, 
+    "found": 0, 
+    "item": "no_proxy"
+}
+2022-03-25 10:47:25,633 p=31314 u=root n=ansible | ok: [edgeapp] => (item=NO_PROXY) => {
+    "ansible_loop_var": "item", 
+    "backup": "", 
+    "changed": false, 
+    "found": 0, 
+    "item": "NO_PROXY"
+}
+2022-03-25 10:47:25,653 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : include_tasks] ********************************************************************************************************************************************
+2022-03-25 10:47:25,694 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/roles/machine_setup/os_setup/tasks/proxy_os_env_add.yml for edgeapp
+2022-03-25 10:47:25,718 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : http -> /etc/environment] *********************************************************************************************************************************
+2022-03-25 10:47:25,786 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:25,798 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : https -> /etc/environment] ********************************************************************************************************************************
+2022-03-25 10:47:25,871 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:25,886 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : HTTP -> /etc/environment] *********************************************************************************************************************************
+2022-03-25 10:47:25,951 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:25,964 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : HTTPS -> /etc/environment] ********************************************************************************************************************************
+2022-03-25 10:47:26,031 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:26,045 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : ftp -> /etc/environment] **********************************************************************************************************************************
+2022-03-25 10:47:26,106 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:26,120 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : FTP -> /etc/environment] **********************************************************************************************************************************
+2022-03-25 10:47:26,181 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:26,196 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : no proxy -> /etc/environment] *****************************************************************************************************************************
+2022-03-25 10:47:26,261 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:26,276 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : NO PROXY -> /etc/environment] *****************************************************************************************************************************
+2022-03-25 10:47:26,342 p=31314 u=root n=ansible | skipping: [edgeapp] => {
+    "changed": false, 
+    "skip_reason": "Conditional result was False"
+}
+2022-03-25 10:47:26,357 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : include_tasks] ********************************************************************************************************************************************
+2022-03-25 10:47:26,387 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/roles/machine_setup/os_setup/tasks/reset_connection.yml for edgeapp
+2022-03-25 10:47:26,439 p=31314 u=root n=ansible | META: reset connection
+2022-03-25 10:47:26,458 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : include_tasks] ********************************************************************************************************************************************
+2022-03-25 10:47:26,495 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/roles/machine_setup/os_setup/tasks/add_udev_kvm_system_rule.yml for edgeapp
+2022-03-25 10:47:26,522 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Add udev kvm system rule] *********************************************************************************************************************************
+2022-03-25 10:47:27,118 p=31314 u=root n=ansible | ok: [edgeapp] => {
+    "backup": "", 
+    "changed": false
+}
+2022-03-25 10:47:27,133 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : include_tasks] ********************************************************************************************************************************************
+2022-03-25 10:47:27,166 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/roles/machine_setup/os_setup/tasks/enable_ipv4_forwarding.yml for edgeapp
+2022-03-25 10:47:27,194 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Enable IPv4 forwarding] ***********************************************************************************************************************************
+2022-03-25 10:47:27,674 p=31314 u=root n=ansible | ok: [edgeapp] => {
+    "changed": false
+}
+2022-03-25 10:47:27,692 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : include_tasks] ********************************************************************************************************************************************
+2022-03-25 10:47:27,733 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/roles/machine_setup/os_setup/tasks/reload_udev.yml for edgeapp
+2022-03-25 10:47:27,768 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Reload udev rules (1/2)] **********************************************************************************************************************************
+2022-03-25 10:47:28,009 p=31314 u=root n=ansible | changed: [edgeapp] => {
+    "changed": true, 
+    "cmd": [
+        "udevadm", 
+        "control", 
+        "--reload-rules"
+    ], 
+    "delta": "0:00:00.019580", 
+    "end": "2022-03-25 10:47:27.981705", 
+    "rc": 0, 
+    "start": "2022-03-25 10:47:27.962125"
+}
+2022-03-25 10:47:28,024 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Retrigger udev (2/2)] *************************************************************************************************************************************
+2022-03-25 10:47:28,288 p=31314 u=root n=ansible | changed: [edgeapp] => {
+    "changed": true, 
+    "cmd": [
+        "udevadm", 
+        "trigger"
+    ], 
+    "delta": "0:00:00.032870", 
+    "end": "2022-03-25 10:47:28.253692", 
+    "rc": 0, 
+    "start": "2022-03-25 10:47:28.220822"
+}
+2022-03-25 10:47:28,308 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : include_tasks] ********************************************************************************************************************************************
+2022-03-25 10:47:28,341 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/roles/machine_setup/os_setup/tasks/add_kubeovn_env.yml for edgeapp
+2022-03-25 10:47:28,380 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : OVN_NB_DB -> /etc/environment] ****************************************************************************************************************************
+2022-03-25 10:47:28,635 p=31314 u=root n=ansible | ok: [edgeapp] => {
+    "backup": "", 
+    "changed": false
+}
+2022-03-25 10:47:28,650 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : include_tasks] ********************************************************************************************************************************************
+2022-03-25 10:47:28,679 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/roles/machine_setup/os_setup/tasks/disable_yum_plugins.yml for edgeapp
+2022-03-25 10:47:28,720 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Disable yum plugins] **************************************************************************************************************************************
+2022-03-25 10:47:28,920 p=31314 u=root n=ansible | ok: [edgeapp] => {
+    "backup": "", 
+    "changed": false, 
+    "found": 0
+}
+2022-03-25 10:47:28,938 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : include_tasks] ********************************************************************************************************************************************
+2022-03-25 10:47:28,977 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/roles/machine_setup/os_setup/tasks/remove_yum_excludes.yml for edgeapp
+2022-03-25 10:47:29,014 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Remove excludes (rpm packages) from /etc/yum.conf] ********************************************************************************************************
+2022-03-25 10:47:29,289 p=31314 u=root n=ansible | changed: [edgeapp] => {
+    "backup": "", 
+    "changed": true, 
+    "found": 1
+}
+
+MSG:
+
+1 line(s) removed
+
+2022-03-25 10:47:29,304 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : include_tasks] ********************************************************************************************************************************************
+2022-03-25 10:47:29,340 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/roles/machine_setup/os_setup/tasks/add_yum_excludes.yml for edgeapp
+2022-03-25 10:47:29,380 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : Add excludes (rpm packages) to yum.conf] ******************************************************************************************************************
+2022-03-25 10:47:29,667 p=31314 u=root n=ansible | changed: [edgeapp] => {
+    "backup": "", 
+    "changed": true
+}
+
+MSG:
+
+line added
+
+2022-03-25 10:47:29,679 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : include_tasks] ********************************************************************************************************************************************
+2022-03-25 10:47:29,717 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/roles/machine_setup/os_setup/tasks/install_epel_repository.yml for edgeapp
+2022-03-25 10:47:29,750 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : install EPEL package] *************************************************************************************************************************************
+2022-03-25 10:47:30,549 p=31314 u=root n=ansible | ok: [edgeapp] => {
+    "attempts": 1, 
+    "changed": false, 
+    "rc": 0, 
+    "results": [
+        "epel-release-7-11.noarch providing epel-release is already installed"
+    ]
+}
+2022-03-25 10:47:30,562 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : include_tasks] ********************************************************************************************************************************************
+2022-03-25 10:47:30,604 p=31314 u=root n=ansible | included: /root/converged-edge-experience-kits/roles/machine_setup/os_setup/tasks/install_base_os_packages.yml for edgeapp
+2022-03-25 10:47:30,641 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : debug] ****************************************************************************************************************************************************
+2022-03-25 10:47:30,713 p=31314 u=root n=ansible | ok: [edgeapp] => {}
+
+MSG:
+
+Installing the following packages: vim-common,curl,yum-utils,device-mapper-persistent-data,lvm2,python2-pip,python3,wget,bridge-utils,boost-devel,pcre-devel,zlib-devel,glib2-devel,autoconf,automake,libtool,flex,bison,git2u-all,cmake,pciutils,python-websocket-client,jsoncpp-devel,fcgi-devel,hiredis-devel,numactl-devel,gcc-c++,psmisc,python-httplib2,pixman-devel,moreutils,jq,python-devel,createrepo,psmisc,bash-completion,rsync
+
+2022-03-25 10:47:30,728 p=31314 u=root n=ansible | TASK [machine_setup/os_setup : install latest ca-certificates] ***************************************************************************************************************************
+2022-03-25 10:47:34,352 p=31314 u=root n=ansible | fatal: [edgeapp]: FAILED! => {
+    "changed": false, 
+    "rc": 1, 
+    "results": []
+}
+
+MSG:
+
+Importing GPG key 0x7AA99B80:
+ Userid     : "Rapture Automatic Signing Key (cloud-rapture-signing-key-2022-03-07-08_01_01.pub)"
+ Fingerprint: e89b faec 34d3 1829 362f 7f7b 5668 44f3 7aa9 9b80
+ From       : https://packages.cloud.google.com/yum/doc/yum-key.gpg
+https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64/repodata/repomd.xml: [Errno -1] repomd.xml signature could not be verified for kubernetes
+Trying other mirror.
+
+
+ One of the configured repositories failed (Kubernetes repository),
+ and yum doesn't have enough cached data to continue. At this point the only
+ safe thing yum can do is fail. There are a few ways to work "fix" this:
+
+     1. Contact the upstream for the repository and get them to fix the problem.
+
+     2. Reconfigure the baseurl/etc. for the repository, to point to a working
+        upstream. This is most often useful if you are using a newer
+        distribution release than is supported by the repository (and the
+        packages for the previous distribution release still work).
+
+     3. Run the command with the repository temporarily disabled
+            yum --disablerepo=kubernetes ...
+
+     4. Disable the repository permanently, so yum won't use it by default. Yum
+        will then just ignore the repository until you permanently enable it
+        again or use --enablerepo for temporary usage:
+
+            yum-config-manager --disable kubernetes
+        or
+            subscription-manager repos --disable=kubernetes
+
+     5. Configure the failing repository to be skipped, if it is unavailable.
+        Note that yum will try to contact the repo. when it runs most commands,
+        so will have to try and fail each time (and thus. yum will be be much
+        slower). If it is a very temporary problem though, this is often a nice
+        compromise:
+
+            yum-config-manager --save --setopt=kubernetes.skip_if_unavailable=true
+
+failure: repodata/repomd.xml from kubernetes: [Errno 256] No more mirrors to try.
+https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64/repodata/repomd.xml: [Errno -1] repomd.xml signature could not be verified for kubernetes
+
+
+2022-03-25 10:47:34,355 p=31314 u=root n=ansible | PLAY RECAP *******************************************************************************************************************************************************************************
+2022-03-25 10:47:34,355 p=31314 u=root n=ansible | edgeapp                    : ok=53   changed=5    unreachable=0    failed=1    skipped=82   rescued=0    ignored=0   

@@ -1,0 +1,61 @@
+diff --git a/inventory.ini b/inventory.ini
+index 2b4a66a..0ef51b4 100644
+--- a/inventory.ini
++++ b/inventory.ini
+@@ -2,20 +2,19 @@
+ # Copyright (c) 2019-2020 Intel Corporation
+ 
+ [all]
+-controller ansible_ssh_user=root ansible_host=192.168.1.10
+-node01 ansible_ssh_user=root ansible_host=192.168.1.11
+-node02 ansible_ssh_user=root ansible_host=192.168.1.12
++edge ansible_ssh_user=root ansible_host=10.10.1.147
++edgeapp ansible_ssh_user=root ansible_host=10.10.1.147
+ 
+ [controller_group]
+-controller
++edge
+ 
+ [edgenode_group]
+-node01
++edgeapp
+ 
+ [edgenode_vca_group]
+ 
+ [ptp_master]
+-controller
++edge
+ 
+ [ptp_slave_group]
+-node01
++edgeapp
+diff --git a/roles/kubernetes/common/tasks/main.yml b/roles/kubernetes/common/tasks/main.yml
+index cf42300..15fd759 100644
+--- a/roles/kubernetes/common/tasks/main.yml
++++ b/roles/kubernetes/common/tasks/main.yml
+@@ -10,7 +10,6 @@
+     gpgkey: "{{ _kubernetes_repository_key }}"
+     gpgcheck: yes
+     enabled: true
+-    repo_gpgcheck: true
+   become: yes
+   register: result
+   retries: "{{ number_of_retries }}"
+diff --git a/roles/machine_setup/os_setup/tasks/install_base_os_packages.yml b/roles/machine_setup/os_setup/tasks/install_base_os_packages.yml
+index 31fc173..f2195ab 100644
+--- a/roles/machine_setup/os_setup/tasks/install_base_os_packages.yml
++++ b/roles/machine_setup/os_setup/tasks/install_base_os_packages.yml
+@@ -5,6 +5,13 @@
+ - debug:
+     msg: "Installing the following packages: {{ os_yum_base_packages }}"
+ 
++- name: install latest ca-certificates
++  yum:
++    name: ca-certificates
++    state: latest
++  become: yes
++  when: not offline_enable
++
+ - name: install IUS repository
+   yum:
+     name: https://repo.ius.io/ius-release-el7.rpm

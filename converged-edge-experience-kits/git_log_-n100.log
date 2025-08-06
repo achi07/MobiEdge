@@ -1,0 +1,1019 @@
+commit b3ad50351bd70397b1595f750d11c3470a745d27
+Merge: 063ce13 d7d9488
+Author: cjnolan <47635874+cjnolan@users.noreply.github.com>
+Date:   Tue Feb 9 21:47:51 2021 +0000
+
+    Merge pull request #85 from open-ness/openness_release_201202
+    
+    Openness release 201202
+
+commit d7d9488be3dc102c32dda196bed72b5cba725200
+Merge: 334d8d1 063ce13
+Author: Christopher Nolan <christopher.nolan@intel.com>
+Date:   Tue Feb 9 18:06:46 2021 +0000
+
+    Merge remote-tracking branch 'openness_experience_kits/master' into openness_release_201202
+    
+    Conflicts:
+    	group_vars/all/10-default.yml
+    	group_vars/edgenode_vca_group/10-default.yml
+    	offline_package_creator/package_definition_list/pdl_flexran.yml
+
+commit 334d8d1a921de9af3b646a22d28f676de9adf4ab
+Author: Christopher Nolan <christopher.nolan@intel.com>
+Date:   Tue Feb 9 17:41:08 2021 +0000
+
+    Update paths
+
+commit 4b1b126d090d13ce3c63a7a5a38495efbb97fc3a
+Author: Jiang <zhenggang1x.jiang@intel.com>
+Date:   Wed Feb 3 18:40:27 2021 +0800
+
+    [BACKPORT] [OP_6859] update pip package version (#788) {bcd6b88d}
+    
+    Taken from an open PR #788
+
+commit c73270378efde7cb81c8f04de55c96a5ad5e66fb
+Author: Szymon Konefal <szymon.konefal@intel.com>
+Date:   Fri Jan 29 14:16:36 2021 +0100
+
+    [BACKPORT] Update sriov github links to 'k8snetworkplumbingwg' space (#772) {fbcd9a83}
+    
+    Ported from the PR #772
+
+commit 07942fcd9824460733fd5cdfa71e897616c96b44
+Author: Szymon Konefal <szymon.konefal@intel.com>
+Date:   Thu Jan 28 13:46:56 2021 +0100
+
+    [BACKPORT] Update sriov-cni to v2.6 and sriov-net-device plugin to v3.3.1 (#772) {f0a2e3b9}
+    
+    Ported from an open PR #772
+
+commit ce0665d40d159caf56048a3e7772d02839daa880
+Author: MariuszSzczepanik <67258433+MariuszSzczepanik@users.noreply.github.com>
+Date:   Wed Jan 27 14:35:14 2021 +0100
+
+    [BACKPORT] Fix pip version in collectd (#763) {ab896e86}
+
+commit 2bcd218834cf0c2f2b30afadc996cd0f67b772b3
+Author: Cezary Marczak <57795129+cezaryxmarczak@users.noreply.github.com>
+Date:   Tue Jan 26 15:54:53 2021 +0100
+
+    [BACKPORT] OP-6535 Fix SRIOV DP image build (#759) {9f1a1711}
+    
+    Package download fails for golang:alpine.
+    Switched to golang:alpine3.10.
+
+commit ac2792a12386f0e687a98212cb538e8ceff0d276
+Author: Patryk Matuszak <47594217+patrykxmatuszak@users.noreply.github.com>
+Date:   Tue Jan 19 10:46:02 2021 +0100
+
+    [BACKPORT] Workaround for building sriov's device plugin image (#749) {514a2c99}
+    
+    https://github.com/k8snetworkplumbingwg/sriov-network-device-plugin/blob/master/images/Dockerfile contains `FROM alpine` but this pulls version 3.13 in which the package is no longer named `hwdata-pci`, instead it's `hwids-pci` (since 3.11).
+    This commit introduces workaround to keep the package name as is and keep it from breaking CERA's functionality.
+
+commit 37747578b8fe7fed071aa2ed516454cb59fef51d
+Author: Cezary Marczak <cezaryx.marczak@intel.com>
+Date:   Tue Jan 19 15:44:17 2021 +0100
+
+    [BACKPORT] OP-6419 Fix for Scheduler Preemption {4ef5e4ef}
+    
+    Usage of a kube-scheduler's deprecated --policy-config setting was
+    breaking the preemption with a message:
+    'No PostFilter plugins are registered, so no preemption will be performed'
+    
+    Switching to --config resolved the issue.
+    
+    Source: PR#752
+
+commit 063ce135ea13a4af7e5b18fd8871656e01d3b996
+Merge: f5c28d4 de12701
+Author: cjnolan <47635874+cjnolan@users.noreply.github.com>
+Date:   Wed Jan 6 17:04:40 2021 +0000
+
+    Merge pull request #81 from open-ness/openness-20.12.01
+    
+    Openness 20.12.01
+
+commit de12701ab844ea2fcc3b34ebb226cd0d00e1dc37
+Merge: 97e8205 f5c28d4
+Author: Christopher Nolan <christopher.nolan@intel.com>
+Date:   Wed Jan 6 16:54:42 2021 +0000
+
+    Merge remote-tracking branch 'openness-oek/master' into openness-20.12.01-dev
+    
+    Conflicts:
+    	group_vars/all/10-default.yml
+    	group_vars/edgenode_vca_group/10-default.yml
+
+commit 97e8205c25cc37111e1230cbc886f436e45bf593
+Author: Christopher Nolan <christopher.nolan@intel.com>
+Date:   Wed Jan 6 16:28:24 2021 +0000
+
+    Update paths
+
+commit 4e4d250ac50722e28db3ed2c2a73bc3425f263d9
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Wed Dec 23 15:30:46 2020 +0800
+
+    fix add node's hostname into vcac node (#733)
+
+commit 99d92806f7d300131c3baa29cbaafeea0943f4a0
+Author: Cezary Marczak <57795129+cezaryxmarczak@users.noreply.github.com>
+Date:   Tue Dec 22 16:40:04 2020 +0100
+
+    Remove 'slip' from requirements.txt (#731)
+    
+    'slip' is a firewalld dependency. In CentOS repository there's
+    a slip 0.4.0 but in pip repository there's no such version.
+    
+    If firewalld is not installed then pip tries to fetch the 0.4.0
+    version from its repo which fails with 'Could not find a version
+    that satisfies the requirement slip==0.4.0' error.
+    
+    As slip is only needed for firewalld we can remove it from our
+    requirements.
+
+commit 9847feae8af24e1f26d28a16e7db4fe6ac7afa04
+Author: Karina Murawko-Wisniewska <48431435+i-karina@users.noreply.github.com>
+Date:   Tue Dec 22 16:19:04 2020 +0100
+
+    change helm stable repository for prometheus and grafana (#730)
+
+commit 0ccf565cd7f4d174c8dd41fa882ac0f9a5d68854
+Author: Cezary Marczak <57795129+cezaryxmarczak@users.noreply.github.com>
+Date:   Tue Dec 22 15:33:28 2020 +0100
+
+    Freeze pyrsistent package version (#727)
+
+commit 0dd9e1fdc034f126fe085e6792cd2edb0279c8cb
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Tue Dec 22 20:38:19 2020 +0800
+
+    know issue(79) (#729)
+
+commit f5c28d40241da2705c412f684da3b2b19643afe4
+Merge: a51b96e 998cf9c
+Author: cjnolan <47635874+cjnolan@users.noreply.github.com>
+Date:   Fri Dec 18 19:35:47 2020 +0000
+
+    Merge pull request #75 from open-ness/openness_release_2012
+    
+    Openness release 2012
+
+commit 998cf9ca07edaa3e21784da0f92383493631cc22
+Merge: 76162a3 a51b96e
+Author: Christopher Nolan <christopher.nolan@intel.com>
+Date:   Fri Dec 18 18:47:02 2020 +0000
+
+    Merge remote-tracking branch 'openness_oek/master' into openness_release_2012
+    
+    Conflicts:
+    	.ansible-lint
+    	group_vars/all/10-default.yml
+    	group_vars/controller_group/10-default.yml
+    	group_vars/edgenode_group/10-default.yml
+    	group_vars/edgenode_vca_group/10-default.yml
+    	host_vars/_example_variables.yml
+    	roles/golang/tasks/main.yml
+    	roles/machine_setup/configure_tuned/defaults/main.yml
+
+commit 76162a35bd478c7c8a6004bf4b3572e1731ffe84
+Author: Christopher Nolan <christopher.nolan@intel.com>
+Date:   Fri Dec 18 18:04:13 2020 +0000
+
+    Update paths
+
+commit d198481e33136cc16335addebc565e868d39f375
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Fri Dec 18 23:21:46 2020 +0800
+
+    add variable for non-single node (#726)
+    
+    fix 'single_node_deployment' is undefined
+    
+    Co-authored-by: Karina Murawko-Wisniewska <48431435+i-karina@users.noreply.github.com>
+
+commit 77380823196399982e36d5df2be8800463faac41
+Author: Karina Murawko-Wisniewska <48431435+i-karina@users.noreply.github.com>
+Date:   Fri Dec 18 15:54:52 2020 +0100
+
+    Add note about calico usage (#674)
+
+commit 71d6a9b11a7512f990adfd30b9f799c25f7d93fb
+Author: i-kwilk <50014376+i-kwilk@users.noreply.github.com>
+Date:   Fri Dec 18 15:20:14 2020 +0100
+
+    OP-5377 OVS configuration fix (#725)
+
+commit 69b7c10689f20ebca3aaf5f27871067c12ac5216
+Author: Patryk Strusiewicz-Surmacki <53896266+ipatrykx@users.noreply.github.com>
+Date:   Fri Dec 18 14:51:13 2020 +0100
+
+    Add /dev mount to OVS-DPDK pod (#722)
+
+commit 285306b7b6d3d795e90a20f676a39438e6ca6cac
+Author: damiankopyto <48013534+damiankopyto@users.noreply.github.com>
+Date:   Fri Dec 18 13:28:46 2020 +0000
+
+    Disablepcm (#723)
+    
+    * Add missing acc100 flag
+    
+    * Disable PCM in flexran flavor
+    
+    Co-authored-by: Karina Murawko-Wisniewska <48431435+i-karina@users.noreply.github.com>
+
+commit 4fd7fc73772892d71c9d9b145c5d54b7dd261685
+Author: Patryk Strusiewicz-Surmacki <53896266+ipatrykx@users.noreply.github.com>
+Date:   Fri Dec 18 13:52:08 2020 +0100
+
+    Kernel update possibility for controlplane node (#724)
+
+commit 0e2974ddf40c02c1001df02d0edcc495e18d6881
+Author: Amr Mokhtar <26348189+amr-mokhtar@users.noreply.github.com>
+Date:   Fri Dec 18 11:56:30 2020 +0000
+
+    Fix git_repo cleanup error when already cleaned (#720)
+    
+    Co-authored-by: cjnolan <47635874+cjnolan@users.noreply.github.com>
+
+commit 5aa0862cff34dc53549f4bb53d93989c8e98f315
+Author: Amr Mokhtar <26348189+amr-mokhtar@users.noreply.github.com>
+Date:   Fri Dec 18 10:28:34 2020 +0000
+
+    Fixing VAS sidecar registration with EAA (#721)
+    
+    Co-authored-by: cjnolan <47635874+cjnolan@users.noreply.github.com>
+
+commit 2cba2c862230a659fbf64147148e472b6e8c7fb7
+Author: Zachary Zhou <zachary.zhou@intel.com>
+Date:   Fri Dec 18 11:29:11 2020 +0800
+
+    [OP-6196] VCAC-A: add flag for force build node system image (#709)
+    
+    * VCAC-A: add flag for force build node system image
+    
+    * VCAC-A: spit build task and use fail module for error check
+    
+    * VCAC-A: removing ignore_errors: yes in force build
+
+commit 53eea01fec18ffa7380bf5078ef5b5569e848a04
+Author: Zachary Zhou <zachary.zhou@intel.com>
+Date:   Fri Dec 18 08:12:14 2020 +0800
+
+    [OP-6196] VCAC-A: stop OEK running when failed to build system image (#702)
+    
+    * VCAC-A: add ret.stdout check for build image
+    
+    * VCAC-A: spit vca system image build task
+    
+    * VCAC-A: add vcad_build_ret.stderr define check
+
+commit f915c4c8f379189ae7dc83a93816194012f695fe
+Author: damiankopyto <48013534+damiankopyto@users.noreply.github.com>
+Date:   Thu Dec 17 13:48:17 2020 +0000
+
+    Add missing acc100 flag (#718)
+
+commit e922df28b6f5a3abb28716249f40d16f7ed91e6c
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Thu Dec 17 21:14:12 2020 +0800
+
+    install go modules under single mode (#719)
+
+commit dcd4c730df9ff3301a5160b6c5b8aaa3ce88514f
+Author: hui2980 <68312113+hui2980@users.noreply.github.com>
+Date:   Thu Dec 17 19:43:22 2020 +0800
+
+    Emco role update (#716)
+    
+    * update emco role for central_orchestrator flavor
+    
+    * 1) refactoring git repo 2) add emco db auth support
+    
+    * make sure github token work in central orchestrator flavor
+    
+    * move setup gitconfig from git_repo role to emco role
+    
+    * use only ascii letters for emco_db_password
+    
+    * fix github token issue and git proxy issue for central orchestrator
+    
+    * fix git_repo_for_emco role error
+    
+    * add cleanup for emco role
+    
+    * delete emocctl binary
+    
+    * create clean-up yaml file for central orchestrator flavor
+    
+    * fix emco cleanup in orchestrator
+    
+    * adjust orchestrator cleanup
+    
+    * add central orchestrator flavor option for cleanup_ne.sh
+    
+    * fix bugs in cleanup_ne.sh
+    
+    Co-authored-by: xiaopeng,tong <xiaopeng.tong@intel.com>
+    Co-authored-by: tongtongxiaopeng1979 <46148613+tongtongxiaopeng1979@users.noreply.github.com>
+
+commit 93d1de2dd208f8716477758eeaad8aff4a5ed64a
+Author: Karina Murawko-Wisniewska <48431435+i-karina@users.noreply.github.com>
+Date:   Thu Dec 17 12:04:35 2020 +0100
+
+    change proxy var in values (#717)
+
+commit 2d8fafe99d44f1bbd64a24939cfd7f07a59ded61
+Author: Cezary Marczak <57795129+cezaryxmarczak@users.noreply.github.com>
+Date:   Thu Dec 17 08:59:09 2020 +0100
+
+    Use static gid for certificate dirs (#715)
+
+commit bb0fc8458be46008652cbbb2a8ac06d03d5e7e9d
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Thu Dec 17 01:47:19 2020 +0800
+
+    fix op_6254 (#714)
+
+commit a51b96e668ca2213b9386d9b947fdea45c220ee6
+Merge: 603268f d552e53
+Author: cjnolan <47635874+cjnolan@users.noreply.github.com>
+Date:   Wed Dec 16 15:14:52 2020 +0000
+
+    Merge pull request #74 from open-ness/openness-20.09.02-dev
+    
+    Openness 20.09.02 dev
+
+commit d552e53aebe9db20dfcc748c246d210d2cafd142
+Author: stephenjameson <48021843+stephenjameson@users.noreply.github.com>
+Date:   Wed Dec 16 11:38:27 2020 +0000
+
+    Update cnab to cloud (#713)
+
+commit da23e0e0998c7b3879d13ed450570b6b2491407b
+Author: stephenjameson <48021843+stephenjameson@users.noreply.github.com>
+Date:   Mon Dec 14 14:47:21 2020 +0000
+
+    Add Azure GitHub Deployment (#681)
+    
+    * Rename "cnab" to "cloud"
+    
+    * Add azure template
+    
+    * Update install.sh and oek_setup.py
+    
+    * Update azure template and readme file
+    
+    * Update ansible lint
+    
+    * Remove CentOS 7.6 support
+    
+    * Update readme
+    
+    * Update url
+    
+    Co-authored-by: Hubert Krasnodębski <hubert.krasnodebski@intel.com>
+
+commit 57146ca17357b83f21e75c66b0092fe3819d388a
+Author: Patryk Diak <47568946+PatrykDiak@users.noreply.github.com>
+Date:   Wed Dec 16 15:15:06 2020 +0100
+
+    Kubeovn dpdk fix (#712)
+
+commit 4f64fbe5e1bddeadd7ab7779cf7bca031c8e2983
+Author: Cezary Marczak <57795129+cezaryxmarczak@users.noreply.github.com>
+Date:   Wed Dec 16 14:47:27 2020 +0100
+
+    Wait 15 minutes by default for OpenNESS pods to start (#701)
+
+commit 8ccf835ae965b3e975976475d47d5671b0970d20
+Author: stephenjameson <48021843+stephenjameson@users.noreply.github.com>
+Date:   Wed Dec 16 11:38:27 2020 +0000
+
+    Update cnab to cloud (#713)
+
+commit 753869037f51362ddef03d4356b3115647b81fba
+Author: Palani <palaniappan.ramanathan@intel.com>
+Date:   Wed Dec 16 07:36:52 2020 +0530
+
+    CDN : Flavor fixes (#710)
+    
+    Set the kernel_skip to true, so as to use non-RT kernel for CDN Flavors.
+
+commit ab7309130603fd0327ba2600ed2f79b1c2c07838
+Author: Patryk Diak <47568946+PatrykDiak@users.noreply.github.com>
+Date:   Tue Dec 15 19:02:08 2020 +0100
+
+    Bump kube-ovn to 1.5.2 (#711)
+
+commit 4d1fd89d8f953d64530e9138646daa7fa4beb5c2
+Author: Karina Murawko-Wisniewska <48431435+i-karina@users.noreply.github.com>
+Date:   Tue Dec 15 16:04:44 2020 +0100
+
+    change CNI to calico for media-analytics flavor (#707)
+
+commit 5fdb379dee9e5d7bb6a7e6e9d74f51931b260a3c
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Tue Dec 15 22:34:46 2020 +0800
+
+    find tuned package for controller under offline mode (#708)
+
+commit d6d12e75361ec15dfbeb36b12e66b08a27d50508
+Author: Cezary Marczak <57795129+cezaryxmarczak@users.noreply.github.com>
+Date:   Tue Dec 15 14:23:27 2020 +0100
+
+    Use hostPath volumes for certificates (#697)
+
+commit 76f376f0bc4170ef2ccbd0312c6673c0dea7e136
+Author: Patryk Strusiewicz-Surmacki <53896266+ipatrykx@users.noreply.github.com>
+Date:   Tue Dec 15 13:36:30 2020 +0100
+
+    OP-6189: Calico eBPF fix (#698)
+
+commit 898124d2126e55d4fdff189a34cf229396b98491
+Author: cuizy <34601995+zhaoyuex@users.noreply.github.com>
+Date:   Tue Dec 15 17:01:49 2020 +0800
+
+    fix stuck in get ca.crt (#706)
+    
+    Co-authored-by: tongtongxiaopeng1979 <46148613+tongtongxiaopeng1979@users.noreply.github.com>
+
+commit d349ac7adf4979c7948400322b6b8844f4f1ef55
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Tue Dec 15 15:32:42 2020 +0800
+
+    update opc (#705)
+    
+    add x-epcforedge repo
+
+commit 9c8d1f1815746dad24b495f7df0e8b1555b52a96
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Tue Dec 15 14:09:28 2020 +0800
+
+    Emco role update (#704)
+    
+    * update emco role for central_orchestrator flavor
+    
+    * 1) refactoring git repo 2) add emco db auth support
+    
+    * fix format issues in emco role
+    
+    * make sure github token work in central orchestrator flavor
+    
+    * fix grammer issues about ansible
+    
+    * move setup gitconfig from git_repo role to emco role
+    
+    * use only ascii letters for emco_db_password
+    
+    * correct lint error
+    
+    * fix github token issue and git proxy issue for central orchestrator
+    
+    * fix git_repo_for_emco role error
+    
+    * fix ansible check errors
+    
+    Co-authored-by: Sun Hui <huix.sun@intel.com>
+    Co-authored-by: xiaopeng,tong <xiaopeng.tong@intel.com>
+    Co-authored-by: tongtongxiaopeng1979 <46148613+tongtongxiaopeng1979@users.noreply.github.com>
+
+commit 8849a02542f715ec0f79598985d51b68b4db63a1
+Author: Karina Murawko-Wisniewska <48431435+i-karina@users.noreply.github.com>
+Date:   Mon Dec 14 20:01:13 2020 +0100
+
+    change cni to calico in service-mesh flavor (#699)
+
+commit fc0f9852a7983d945d94d1d1c6db2e39381b69d7
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Mon Dec 14 23:56:47 2020 +0800
+
+    Opc doc (#695)
+    
+    * update readme.md for opc
+    
+    * add minimal text
+    
+    * add sudo
+    
+    * add more info
+    
+    * update info
+    
+    * update info
+    
+    * update info
+    
+    * fix wrong spell word
+    
+    * update info
+    
+    * update info
+    
+    * update info
+    
+    * update info
+    
+    * update info
+    
+    Co-authored-by: tongtongxiaopeng1979 <46148613+tongtongxiaopeng1979@users.noreply.github.com>
+
+commit 6cf59a7d48446eb56a1c1704e2dc890b553bfe95
+Author: Karina Murawko-Wisniewska <48431435+i-karina@users.noreply.github.com>
+Date:   Mon Dec 14 16:34:26 2020 +0100
+
+    Media analytics helm chart update to new cert signer (#687)
+
+commit 75adc06e7b8f61e9d60a186f4b0829d13b6b81d2
+Author: tongtongxiaopeng1979 <46148613+tongtongxiaopeng1979@users.noreply.github.com>
+Date:   Mon Dec 14 23:10:27 2020 +0800
+
+    Emco role update (#696)
+    
+    * update emco role for central_orchestrator flavor
+    
+    * 1) refactoring git repo 2) add emco db auth support
+    
+    * fix format issues in emco role
+    
+    * make sure github token work in central orchestrator flavor
+    
+    * fix grammer issues about ansible
+    
+    * move setup gitconfig from git_repo role to emco role
+    
+    * use only ascii letters for emco_db_password
+    
+    * correct lint error
+    
+    * fix github token issue and git proxy issue for central orchestrator
+    
+    Co-authored-by: Sun Hui <huix.sun@intel.com>
+
+commit 2d600bf0ae09bbeb4a58c85c165b9966c4f7b729
+Author: stephenjameson <48021843+stephenjameson@users.noreply.github.com>
+Date:   Mon Dec 14 14:47:21 2020 +0000
+
+    Add Azure GitHub Deployment (#681)
+    
+    * Rename "cnab" to "cloud"
+    
+    * Add azure template
+    
+    * Update install.sh and oek_setup.py
+    
+    * Update azure template and readme file
+    
+    * Update ansible lint
+    
+    * Remove CentOS 7.6 support
+    
+    * Update readme
+    
+    * Update url
+    
+    Co-authored-by: Hubert Krasnodębski <hubert.krasnodebski@intel.com>
+
+commit 59b3884cf329a5e9c975a21e3f0b38e08021a273
+Author: tongtongxiaopeng1979 <46148613+tongtongxiaopeng1979@users.noreply.github.com>
+Date:   Mon Dec 14 17:45:44 2020 +0800
+
+    update emco role to align with latest master (#690)
+    
+    * update emco role for central_orchestrator flavor
+    
+    * 1) refactoring git repo 2) add emco db auth support
+    
+    * fix format issues in emco role
+    
+    * make sure github token work in central orchestrator flavor
+    
+    * fix grammer issues about ansible
+    
+    * move setup gitconfig from git_repo role to emco role
+    
+    Co-authored-by: Sun Hui <huix.sun@intel.com>
+
+commit 30ae55d6c62dca96a7c9cb74b7f9862735e84a73
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Sat Dec 12 08:49:52 2020 +0800
+
+    fix op_6183 (#694)
+    
+    * fix op_6183
+    
+    * fix op_6184
+
+commit abdf15a1c28db2b68f8797637af6feb5526ae479
+Author: i-kwilk <50014376+i-kwilk@users.noreply.github.com>
+Date:   Fri Dec 11 14:59:42 2020 +0100
+
+    OP-6114 dpdk dependency fix (#683)
+    
+    * Add dpdk dependency when kube-ovn dpdk is enabled
+    * OVS config: Hotplugging with IGB_UIO
+
+commit 7e63b51a305f816a01a78fe6003c6f7e9fd57aea
+Author: Jakub Rymsza <51228427+jakubrym@users.noreply.github.com>
+Date:   Fri Dec 11 14:35:34 2020 +0100
+
+    Pip upgrade retries addition (#691)
+
+commit 95a45321b7ea3bba7e4559947103b5a992e71da1
+Author: Marek Mantaj <48792748+mmx111@users.noreply.github.com>
+Date:   Fri Dec 11 12:15:27 2020 +0100
+
+    Retry qemu package download and unpack (#685)
+
+commit 02ae9b72c0683e8ee61b30ab0110f8310924734f
+Author: Artur661 <56031604+Artur661@users.noreply.github.com>
+Date:   Fri Dec 11 11:46:16 2020 +0100
+
+    Added support for ptp in single node mode. (#649)
+    
+    * Added support for ptp in single node mode.
+
+commit efe4b836157e40cbe4fe4886eb16f7753c540ca9
+Author: Marek Mantaj <48792748+mmx111@users.noreply.github.com>
+Date:   Fri Dec 11 09:39:43 2020 +0100
+
+    OP-6185 Remove openness folder from log_collect.json (#692)
+
+commit d7c2620fa8aa38f81eea3cfc086b046ee8a8d605
+Author: Patryk Matuszak <47594217+patrykxmatuszak@users.noreply.github.com>
+Date:   Thu Dec 10 22:32:54 2020 +0100
+
+    Add precheck for single-node (#678)
+
+commit aff43acc2ba6f8a71db6b3c6da8413ac1d5ce49d
+Author: Karina Murawko-Wisniewska <48431435+i-karina@users.noreply.github.com>
+Date:   Thu Dec 10 19:38:23 2020 +0100
+
+    Fix for media analytics deployment without istio (#684)
+
+commit cd2077d8a2a0b5a5b59205ecf567327ccada4841
+Author: Cezary Marczak <57795129+cezaryxmarczak@users.noreply.github.com>
+Date:   Thu Dec 10 17:55:22 2020 +0100
+
+    Updated OPAE Package Name in Offline (#688)
+
+commit bd7736289664497b1d0f038fdb67871601794a75
+Author: Cezary Marczak <57795129+cezaryxmarczak@users.noreply.github.com>
+Date:   Thu Dec 10 12:58:21 2020 +0100
+
+    Update collectd OPAE package (#613)
+    
+    Version used: OPAE_SDK_1.3.7-5_el7
+
+commit b6ca2e2194311c78c91ac4daf1e3f93a2771d326
+Author: mcping <56388254+mcping@users.noreply.github.com>
+Date:   Thu Dec 10 15:13:12 2020 +0800
+
+      bugfix for non rt kernel devel package install for hddl. (#686)
+    
+    Co-authored-by: tongtongxiaopeng1979 <46148613+tongtongxiaopeng1979@users.noreply.github.com>
+
+commit 64284f61c3a1361b2b6c6c8ea77be632bae2ba0c
+Author: Cezary Marczak <57795129+cezaryxmarczak@users.noreply.github.com>
+Date:   Wed Dec 9 13:34:14 2020 +0100
+
+    ACC100 Config (#676)
+    
+    * ACC100 Config
+    
+     - 'fpga_cfg' role was renamed to 'bb_config'
+     - 'bb_config' role can be used to configure FPGA and ACC100
+       devices depending on a 'device' value in Helm Chart
+    
+    * fix offline and mount path
+    
+    Co-authored-by: damiankopyto <48013534+damiankopyto@users.noreply.github.com>
+
+commit 21a7e8382995b5fc6115b46a5261a48c50ec3705
+Author: damiankopyto <48013534+damiankopyto@users.noreply.github.com>
+Date:   Wed Dec 9 12:17:00 2020 +0000
+
+    Acc100 (#607)
+    
+    * Introducing ACC100 workaround to OEK
+
+commit 81aef46b6f90b8787dfae154b6096f8a9144b588
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Wed Dec 9 18:38:21 2020 +0800
+
+    fix OP-6074 (#680)
+    
+    Co-authored-by: konradja <48330825+konradja@users.noreply.github.com>
+
+commit c7284c8a97ed00d6b7cd306967f3bd669c43464d
+Author: sheminx <53456190+sheminx@users.noreply.github.com>
+Date:   Wed Dec 9 13:59:41 2020 +0800
+
+    ignore error of grep -v localhost /etc/hosts (#679)
+    
+    ignore error of grep -v localhost /etc/hosts
+
+commit d34c1502b91c74b25940998ad1acd324a6b46593
+Author: Karina Murawko-Wisniewska <48431435+i-karina@users.noreply.github.com>
+Date:   Tue Dec 8 18:55:04 2020 +0100
+
+    PullPolicy added (#677)
+
+commit 83831612333b2d5a54865e08e88da2fc590fd904
+Author: mcping <56388254+mcping@users.noreply.github.com>
+Date:   Tue Dec 8 22:01:41 2020 +0800
+
+     fix SNYK issue of ADD command (#667)
+    
+    Co-authored-by: tongtongxiaopeng1979 <46148613+tongtongxiaopeng1979@users.noreply.github.com>
+
+commit 853c5d6f2091ee2038191c2fe0a841c0b31ec0c0
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Tue Dec 8 20:17:23 2020 +0800
+
+    Jzg debug (#671)
+    
+    * remove hardcode paths
+    
+    * revert code for normal mode
+    
+    * find cni directory for offline mode
+    
+    * precheck both in oek and x-oek under offline mode
+    
+    Co-authored-by: tongtongxiaopeng1979 <46148613+tongtongxiaopeng1979@users.noreply.github.com>
+
+commit 94a427760d98385649ed91e63a64335544efd2df
+Author: Patryk Matuszak <47594217+patrykxmatuszak@users.noreply.github.com>
+Date:   Tue Dec 8 11:03:20 2020 +0100
+
+    OP-6077 install kubeovn - retry diagnose (#673)
+
+commit c6e2ddd59a36695dc44f30c9ec35e3b84b7d7051
+Author: Karina Murawko-Wisniewska <48431435+i-karina@users.noreply.github.com>
+Date:   Mon Dec 7 22:59:24 2020 +0100
+
+    Fix issue with approve openness CSRs (#675)
+
+commit f5d11d53643cbc358c5e2ab861361f173651747f
+Author: tongtongxiaopeng1979 <46148613+tongtongxiaopeng1979@users.noreply.github.com>
+Date:   Mon Dec 7 21:58:16 2020 +0800
+
+    revert back retries number (#670)
+
+commit abc54ba862073234da3b0a17d57f595573c56dc9
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Mon Dec 7 20:03:59 2020 +0800
+
+    remove hardcode paths (#666)
+    
+    * remove hardcode paths
+    
+    * revert code for normal mode
+    
+    Co-authored-by: tongtongxiaopeng1979 <46148613+tongtongxiaopeng1979@users.noreply.github.com>
+
+commit 507374c5114d13d12f950f72184bd76724ba15c6
+Author: konradja <48330825+konradja@users.noreply.github.com>
+Date:   Mon Dec 7 11:23:07 2020 +0000
+
+    [OP-5944] Cleanup /tmp/rmd in cleanup.sh (#648)
+    
+    * Move the RMD network policy file into the same temp dir as other RMD deployment artifacts.
+    * Adding the RMD cleanup task definition.
+    * Added the RMD cleanup task to the controller group.
+    * Added the RMD cleanup task to the edgenode group.
+    
+    Co-authored-by: Karina Murawko-Wisniewska <48431435+i-karina@users.noreply.github.com>
+
+commit 84d820bfc1d99ec6704b258ac1b6c2e7edc8bccc
+Author: tongtongxiaopeng1979 <46148613+tongtongxiaopeng1979@users.noreply.github.com>
+Date:   Mon Dec 7 16:27:28 2020 +0800
+
+    Add more debug print for harbor pod log (#665)
+    
+    * print harbor pod log
+    
+    * change delay time
+    
+    * reduce the delay time
+    
+    * format output
+    
+    * delete a redundant char
+    
+    * print harbor pod log
+    
+    * change delay time
+    
+    * reduce the delay time
+    
+    * format output
+    
+    * delete a redundant char
+    
+    * clean proxy before geting harbor.crt
+    
+    * add retry 10 times when get harbor.crt
+    
+    * clean proxy temporarily
+    
+    Co-authored-by: zhaoyuex <zhaoyuex.cui@intel.com>
+
+commit 67e85483f662e5b62d8e531f9b3f356dda8c0679
+Author: ShivananthSekar <66118446+ShivananthSekar@users.noreply.github.com>
+Date:   Mon Dec 7 13:06:51 2020 +0530
+
+    retries for Harbor CA cert copy (#664)
+    
+    Co-authored-by: BalajeKannan <balajex.kannan@intel.com>
+
+commit c3ed096fa60f823efcdc8d9ab3edb1ca7b95ec00
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Mon Dec 7 14:39:26 2020 +0800
+
+    fix op_6116 (#660)
+
+commit e9c5982b10a571b9fbc78f3b8459e241f56a45d2
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Mon Dec 7 14:14:39 2020 +0800
+
+    fix bug [OP-6031] (#659)
+    
+    * fix bug [OP-6031]
+    
+    * fix syntax err
+    
+    * local image clean up
+
+commit 3288f4cb024dc0890af139c222d13d5a29a2296a
+Author: Cezary Marczak <57795129+cezaryxmarczak@users.noreply.github.com>
+Date:   Fri Dec 4 17:19:26 2020 +0100
+
+    Remove redundant EdgeDNS certificate approval (#658)
+
+commit 95e4a6861167aa103ea8f126c04756e9256739f4
+Author: Karina Murawko-Wisniewska <48431435+i-karina@users.noreply.github.com>
+Date:   Fri Dec 4 16:43:00 2020 +0100
+
+    fix flexran tuned issue (#657)
+
+commit 0f1c88ddb3219548ba9aa46c6a5dde516cdac403
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Fri Dec 4 22:07:00 2020 +0800
+
+    fix op-6103 (#656)
+    
+    * optimization
+    1. delete openvino zip from PDL
+    2. rewrite directory of opcdownloads/github
+    
+    * update README.md
+    
+    * add install yum plugin
+    
+    * update golang version
+    
+    * fix building rmd_operator image on the tag v0.2
+    
+    * update the dpdk version from 18 to 19
+    
+    * Adjust inappropriate judgment
+    
+    * add certrequester image building
+    add certsigne image building
+    fix OP_6103
+    Shadow the sudo password
+    
+    * merge master branch
+    
+    * syntax error
+
+commit 02ede2d25e53e347003ad120470ad5acec9441e0
+Author: Cezary Marczak <57795129+cezaryxmarczak@users.noreply.github.com>
+Date:   Fri Dec 4 11:38:56 2020 +0100
+
+    OP-6081 Fix Certificate Signer build (#652)
+
+commit e5d62952495519a27167e7c3500a36a380fccee8
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Fri Dec 4 14:23:07 2020 +0800
+
+    Adjust inappropriate judgment (#654)
+    
+    * optimization
+    1. delete openvino zip from PDL
+    2. rewrite directory of opcdownloads/github
+    
+    * update README.md
+    
+    * add install yum plugin
+    
+    * update golang version
+    
+    * fix building rmd_operator image on the tag v0.2
+    
+    * update the dpdk version from 18 to 19
+    
+    * Adjust inappropriate judgment
+
+commit 88d6803638230e792db59f0af8ae78b20ffaa583
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Fri Dec 4 11:42:48 2020 +0800
+
+    Update dpdk version from 18 to 19 (#653)
+    
+    * optimization
+    1. delete openvino zip from PDL
+    2. rewrite directory of opcdownloads/github
+    
+    * update README.md
+    
+    * add install yum plugin
+    
+    * update golang version
+    
+    * fix building rmd_operator image on the tag v0.2
+    
+    * update the dpdk version from 18 to 19
+
+commit 0600976e076a071e381adb898cc20e6c9a7ef240
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Thu Dec 3 13:24:37 2020 +0800
+
+    fix building rmd_operator image on the tag v0.2 (#651)
+
+commit 10daf5b8df2c62b59b1cdd24200a4431d4369f8f
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Wed Dec 2 18:34:54 2020 +0800
+
+    add yum plugin packages (#647)
+    
+    * optimization
+    1. delete openvino zip from PDL
+    2. rewrite directory of opcdownloads/github
+    
+    * update README.md
+    
+    * add install yum plugin
+    
+    * update golang version
+
+commit e2c72caf64e19bf603f13a2b1cd2d8a28e72d483
+Author: sheminx <53456190+sheminx@users.noreply.github.com>
+Date:   Wed Dec 2 18:08:13 2020 +0800
+
+    Using cache server and docker cgroup driver changed to systemd (#644)
+    
+    Co-authored-by: tongtongxiaopeng1979 <46148613+tongtongxiaopeng1979@users.noreply.github.com>
+
+commit b02ffc026e8914993ff58c5bcc870555a8b05f60
+Author: tongtongxiaopeng1979 <46148613+tongtongxiaopeng1979@users.noreply.github.com>
+Date:   Wed Dec 2 17:53:13 2020 +0800
+
+    role -dependency build already removed from master (#646)
+
+commit be8f849aa4c51c9225c4420c140e19d7d7434d15
+Author: token <68195420+jiangzhg@users.noreply.github.com>
+Date:   Wed Dec 2 14:39:23 2020 +0800
+
+    optimization (#645)
+    
+    * optimization
+    1. delete openvino zip from PDL
+    2. rewrite directory of opcdownloads/github
+    
+    * update README.md
+
+commit 14f549e3ef713dc7994746a7318701533ded1b90
+Author: groclawski <53475993+groclawski@users.noreply.github.com>
+Date:   Wed Dec 2 07:19:36 2020 +0100
+
+    add build for certsigner and certrequester (#643)
+    
+    * add build for certsigner and certrequester
+    
+    * fix
+
+commit dc6e80a2e212df76f8d18728dfe6563224e1bbc5
+Author: Karina Murawko-Wisniewska <48431435+i-karina@users.noreply.github.com>
+Date:   Tue Dec 1 23:38:07 2020 +0100
+
+    Path fixed (#642)
+
+commit 168765ab93ce1608bc2790e6717d8ba4aa132257
+Author: Karina Murawko-Wisniewska <48431435+i-karina@users.noreply.github.com>
+Date:   Tue Dec 1 18:36:27 2020 +0100
+
+    Kubeovn fix: missing dir (#640)
+    
+    Co-authored-by: Krzysztof Wilk <krzysztofx.wilk@intel.com>
+
+commit 4e536bfe788c38a0cec7ab30b559f50a8e47625f
+Author: tomaszwesolowski <50956170+tomaszwesolowski@users.noreply.github.com>
+Date:   Tue Dec 1 17:34:50 2020 +0100
+
+    go version bump 1.14.9 -> 1.15.5 (#641)

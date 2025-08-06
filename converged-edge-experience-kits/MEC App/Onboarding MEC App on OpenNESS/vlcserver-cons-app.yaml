@@ -1,0 +1,16 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: vlcserver-cons-app
+  namespace: default
+  labels:
+    names: vlcserver-cons-app
+spec:
+  containers:
+  - name: vlcserver-cons-app
+    image: vlcserver-cons-app:1.0
+    resources:
+      limits:
+        ephemeral-storage: "2Gi"
+    imagePullPolicy: Never

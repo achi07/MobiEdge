@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2020 Intel Corporation
+
+---
+
+_kubeovn_scripts:
+- ovs-vsctl
+- ovn-nbctl
+
+_kubeovn_scripts_dest: /usr/local/bin
+
+_kubeovn_ovs_config_path: /opt/ovs-config

@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2020 Intel Corporation
+
+---
+
+- name: prepare VCAC-A nodes
+  block:
+    - name: delete VCAC-A node from ~/.ssh/known_hosts
+      lineinfile:
+        path: ~/.ssh/known_hosts
+        regexp: '^{{ vca_node_ip }}'
+        state: absent
+      ignore_errors: yes
+      become: yes
+
+    - name: establish password-less access from host to VCAC-A node
+      shell: |
+        ssh-keygen -q -N '' -C "$HOSTNAME" -f ~/.ssh/id_rsa <<< y > /dev/null
+        sshpass -p "{{ _vca_img_pswd }}" ssh-copy-id -o StrictHostKeyChecking=no root@"{{ vca_node_ip }}"
+      changed_when: true
+      become: yes
+
+    - name: remove resolv.conf soft link file (../run/systemd/resolve/stub-resolv.conf) on VCA node
+      command: "ssh {{ vca_node_ip }} rm -f /etc/resolv.conf"
+      changed_when: true
+      become: yes
+
+    - name: copy resolv & env files to VCAC-A node
+      command: "scp /etc/{{ item }} {{ vca_node_ip }}:/etc/"
+      with_items:
+        - resolv.conf
+        - environment
+      changed_when: true
+      become: yes
+
+    - name: install timezone on VCA node
+      shell: |
+        set -o pipefail
+        ssh "{{ vca_node_ip }}" apt update
+        ssh "{{ vca_node_ip }}" apt install -y dbus tzdata
+        ssh "{{ vca_node_ip }}" timedatectl set-timezone $(timedatectl | awk '/Time zone:/{print$3}')
+      changed_when: true
+      register: result
+      retries: "{{ number_of_retries }}"
+      until: result is succeeded
+      delay: "{{ retry_delay }}"
+      become: yes
+
+# Start configuration on vca-node.
+# Because vca-node is behind NAT and not in the ansible inventory, need below mitigation for the configuration.
+- name: copy install scripts to VCA node
+  block:
+    - name: copy install scripts to host
+      template:
+        src: "{{ item }}.j2"
+        dest: "{{ _vca_dest }}/{{ item }}"
+        mode: a+x
+      with_items:
+        - install_docker.sh
+        - install_kubernetes.sh
+      become: yes
+    - name: scp install scripts to VCA node
+      command: "scp {{ _vca_dest }}/{{ item }} {{ vca_node_ip }}:/root/"
+      with_items:
+        - install_docker.sh
+        - install_kubernetes.sh
+      become: yes
+    - name: create `docker.service.d` folder
+      command: "ssh {{ vca_node_ip }} mkdir -p /etc/systemd/system/docker.service.d/"
+      become: yes
+    - name: scp proxy to node
+      command: "scp /etc/systemd/system/docker.service.d/http-proxy.conf {{ vca_node_ip }}:/root/"
+      become: yes
+    - name: get line of server
+      command: "grep -v localhost /etc/hosts"
+      ignore_errors: yes
+      register: ser_line
+    - name: append server line to /etc/hosts
+      shell: >
+        ssh {{ vca_node_ip }} "grep -q '{{ item }}' /etc/hosts" || ssh {{ vca_node_ip }} "echo \"{{ item }}\" >> /etc/hosts"
+      become: yes
+      when: "item | length > 0"
+      with_items: "{{ ser_line.stdout_lines }}"
+    - name: create `/etc/docker/` folder
+      command: "ssh {{ vca_node_ip }} mkdir -p /etc/docker/"
+      become: yes
+    - name: scp daemon.json to node
+      command: "scp /etc/docker/daemon.json {{ vca_node_ip }}:/etc/docker/"
+      become: yes
+    - name: create `.docker` folder
+      command: "ssh {{ vca_node_ip }} mkdir -p /root/.docker/"
+      become: yes
+    - name: scp config to node
+      command: "scp {{ ansible_env.HOME }}/.docker/config.json {{ vca_node_ip }}:/root/.docker/config.json"
+      become: yes
+    - name: install docker & kubernetes on VCA node
+      command: "ssh {{ vca_node_ip }} ./{{ item }}"
+      with_items:
+        - install_docker.sh
+        - install_kubernetes.sh
+      changed_when: true
+      become: yes
